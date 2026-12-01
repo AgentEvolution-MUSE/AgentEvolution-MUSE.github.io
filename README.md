@@ -1,58 +1,64 @@
-# MUSE Project Page
+# MUSE Project Website
 
-Private development repository for the official project page of **MUSE: Metacognitive Unison Self-Evolution**.
+Source for the public project website of **MUSE: Metacognitive Unison Self-Evolution**, built with Astro and TypeScript.
 
-The site is built with Astro as a static, single-page research publication. It is intentionally not deployed while the paper and code are still under development.
+[Website](https://agentevolution-muse.github.io/) · [Paper](https://arxiv.org/abs/2611.38731) · [MUSE implementation](https://github.com/AgentEvolution-MUSE/MUSE) · [Development documentation](https://github.com/ZrW00/MEAL/tree/muse-release/docs)
+
+This repository contains the research website, interactive figures, and presentation data. For the MUSE system implementation and setup instructions, follow the links above.
 
 ## Local development
 
+Use Node.js 24 (the version used for deployment) and npm.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:4321/`.
+Open [localhost:4321](http://localhost:4321/). To build and preview the production site:
+
+```bash
+npm run build
+npm run preview
+```
 
 ## Verification
 
 ```bash
 npm run check
-npm run test
-npm run build
+npm test
 ```
 
-## Structure
+`npm run check` validates Astro and TypeScript. `npm test` builds the site and runs the Node.js test suite, including checks for paper-aligned experimental values, metadata, resource links, and page structure. Tests run against the checked-in data without requiring the manuscript source or external services.
 
-```text
-src/
-|-- components/   Page sections and navigation
-|-- data/         Typed paper metadata and resource states
-|-- layouts/      Document shell and SEO metadata
-|-- pages/        Route composition
-`-- styles/       Global editorial design system
+After changing an interactive component, also check its appearance and behavior in desktop and mobile browsers. Automated tests do not replace visual verification or independent reproduction of the paper's experiments.
 
-public/assets/images/
-|-- figures/      Approved paper and framework figures
-|-- results/      Experimental plots and result visualizations
-`-- branding/     Logos and institutional marks
-tests/            Metadata and built-page contracts
-```
+## Repository structure
 
-## Assets
+| Path | Contents |
+| --- | --- |
+| `src/components/` | Page sections and interactive figures |
+| `src/data/` | Paper metadata, experimental values, and chart configuration |
+| `src/scripts/` | Browser interaction logic |
+| `src/styles/` | Page and component styles |
+| `src/pages/`, `src/layouts/` | Page composition and document metadata |
+| `public/` | Published images, icons, and other static assets |
+| `tests/` | Data consistency and page regression checks |
+| `docs/` | Data provenance, audit records, and historical design notes |
+| `scripts/` | Optional manuscript extraction and verification utilities |
 
-- `public/assets/images/figures/evolution-spectrum.png` is the paper's five-stage evolutionary spectrum.
-- `public/assets/images/figures/architecture.png` is the MUSE system architecture.
-- `public/assets/images/results/` is reserved for experimental plots and result visualizations.
-- `public/assets/images/branding/` is reserved for logos and institutional marks.
+## Updating content and data
 
-Both files are copied from the paper repository without visual modification.
+- Update paper links, authors, and the BibTeX citation in `src/data/site.ts`.
+- Keep experimental values consistent with the paper and retain units, missing values, and setting distinctions. See [the experiment audit](docs/experiment-data-audit.md) for the reviewed manuscript version, coverage, and verification limits.
+- Preserve the provenance records in `docs/` when updating figures or data. Some tests use these records to check consistency.
+- The Python scripts are optional maintenance tools. They require separately supplied manuscript files and, where applicable, PyMuPDF; they are not needed to build or run the website. See the audit's reproduction instructions before using them.
+- Keep source attribution for third-party logos and figures. Asset source notes are stored alongside the assets under `public/assets/images/`.
 
-## Publication checklist
+The notes under `docs/specs/` and `docs/superpowers/plans/` describe the early development phase. Their private-repository and placeholder requirements are historical, not current release instructions.
 
-Before making the site public:
+## Deployment
 
-1. Replace all `Coming Soon` states with verified paper, code, documentation, and BibTeX resources.
-2. Add final experimental results and only claims supported by the released paper.
-3. Set Astro's production `site` URL.
-4. Add and verify the GitHub Pages deployment workflow.
-5. Change repository visibility only when the release is approved.
+Pushes to `main` trigger [the GitHub Pages workflow](.github/workflows/deploy.yml). The workflow builds the static site and deploys the generated `dist/` output to [agentevolution-muse.github.io](https://agentevolution-muse.github.io/).
+
+Tests, extraction scripts, and audit documents remain in the source repository; they are not copied into the deployed website. Build output, dependencies, local environment files, and operating-system metadata should remain untracked.

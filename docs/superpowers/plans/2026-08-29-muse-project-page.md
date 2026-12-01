@@ -1,6 +1,8 @@
 # MUSE Project Page Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> Historical development record (August 2026). Private-repository, disabled-deployment, and placeholder requirements below are superseded by the published site. See the root README for current development and release instructions.
+
+> The original implementation plan used checkbox steps to track development progress.
 
 **Goal:** Build the complete private-development version of the English MUSE research project page as a responsive, accessible Astro static site.
 

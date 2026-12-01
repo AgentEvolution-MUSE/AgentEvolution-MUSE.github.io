@@ -1,5 +1,7 @@
 # MUSE Project Page Design
 
+> Historical development record (August 2026). Private-repository, disabled-deployment, and placeholder requirements below are superseded by the published site. See the root README for current development and release instructions.
+
 ## Objective
 
 Build the official English-language project page for MUSE (Metacognitive Unison Self-Evolution) as a static Astro site hosted at `https://agentevolution-muse.github.io/` after publication. During development, the repository remains private and deployment stays disabled.

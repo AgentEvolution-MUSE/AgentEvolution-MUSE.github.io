@@ -14,8 +14,8 @@ import { bibtex, resources } from '../data/site';
       <a class="resource-row" href={resource.href} target="_blank" rel="noopener noreferrer">
         <span><strong>{resource.label}</strong><small>{resource.description}</small></span>
         <span class="resource-state resource-action">
-          {resource.label === 'Code' ? <GitHubMark /> : resource.label === 'Paper' ? <ArxivMark /> : <BookOpen aria-hidden="true" />}
-          {resource.label === 'Code' ? 'GitHub' : resource.label === 'Paper' ? 'arXiv' : 'Read docs'} ↗
+          {resource.label === 'Daily Paper' ? <img src="/assets/images/branding/huggingface.svg" width="20" height="20" alt="" /> : resource.label === 'Code' ? <GitHubMark /> : resource.label === 'Paper' ? <ArxivMark /> : <BookOpen aria-hidden="true" />}
+          {resource.label === 'Daily Paper' ? 'Hugging Face' : resource.label === 'Code' ? 'GitHub' : resource.label === 'Paper' ? 'arXiv' : 'Read docs'} ↗
         </span>
       </a>
     ))}

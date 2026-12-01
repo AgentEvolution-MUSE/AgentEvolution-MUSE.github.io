@@ -3227,7 +3227,7 @@ figcaption {
 
   .hero-actions {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .resource-button {
@@ -3418,9 +3418,9 @@ a.resource-button-github strong { font-weight:600; }
 }
 
 /* Published resources and the inline citation share one compact visual language. */
-.resource-button svg { width: 24px; height: 24px; flex-shrink: 0; }
+.resource-button svg, .resource-button img { width: 24px; height: 24px; flex-shrink: 0; }
 .resource-action { display: inline-flex; align-items: center; gap: 9px; }
-.resource-action svg { width: 20px; height: 20px; flex-shrink: 0; }
+.resource-action svg, .resource-action img { width: 20px; height: 20px; flex-shrink: 0; }
 .resource-citation { scroll-margin-top: 100px; }
 .resource-citation summary { cursor: pointer; list-style: none; }
 .resource-citation summary::-webkit-details-marker { display: none; }

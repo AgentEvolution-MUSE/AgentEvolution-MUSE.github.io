@@ -41,12 +41,22 @@ import { affiliations, authors, resources, site } from '../data/site';
     <p class="corresponding">* Corresponding authors</p>
 
     <div class="hero-actions" aria-label="Project resources">
-      {resources.filter((resource) => resource.label !== 'Documentation').map((resource) => (
-        <a class:list={['resource-button', { 'resource-button-github': resource.label === 'Code' }]} href={resource.href} target={resource.label === 'BibTeX' ? undefined : '_blank'} rel={resource.label === 'BibTeX' ? undefined : 'noopener noreferrer'}>
-          {resource.label === 'Code' ? <GitHubMark /> : resource.label === 'Paper' ? <ArxivMark /> : <Quote aria-hidden="true" />}
-          <strong>{resource.label === 'Code' ? 'GitHub' : resource.label}</strong>
-        </a>
-      ))}
+      <a class="resource-button" href={resources.find(resource => resource.label === 'Paper')?.href} target="_blank" rel="noopener noreferrer">
+        <ArxivMark />
+        <strong>arXiv</strong>
+      </a>
+      <a class="resource-button" href={resources.find(resource => resource.label === 'Daily Paper')?.href} target="_blank" rel="noopener noreferrer" aria-label="View MUSE on Hugging Face Daily Papers">
+        <img src="/assets/images/branding/huggingface.svg" width="24" height="24" alt="" />
+        <strong>Daily Paper</strong>
+      </a>
+      <a class="resource-button resource-button-github" href={resources.find(resource => resource.label === 'Code')?.href} target="_blank" rel="noopener noreferrer">
+        <GitHubMark />
+        <strong>GitHub</strong>
+      </a>
+      <a class="resource-button" href="#bibtex">
+        <Quote aria-hidden="true" />
+        <strong>BibTeX</strong>
+      </a>
     </div>
   </div>
 </section>

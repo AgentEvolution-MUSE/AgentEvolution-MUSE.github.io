@@ -101,6 +101,12 @@ export const resources: Resource[] = [
     href: 'https://arxiv.org/abs/2611.38731',
   },
   {
+    label: 'Daily Paper',
+    description: 'Join the discussion on Hugging Face.',
+    status: 'available',
+    href: 'https://huggingface.co/papers/2611.38731',
+  },
+  {
     label: 'Code',
     description: 'Explore the MUSE implementation.',
     status: 'available',

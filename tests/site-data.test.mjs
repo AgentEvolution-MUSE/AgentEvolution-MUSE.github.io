@@ -68,6 +68,7 @@ test('defines institution logos in publication order', () => {
 test('links all published project resources', () => {
   assert.deepEqual(resources.map(({ status, href }) => [status, href]), [
     ['available', 'https://arxiv.org/abs/2611.38731'],
+    ['available', 'https://huggingface.co/papers/2611.38731'],
     ['available', 'https://github.com/AgentEvolution-MUSE/MUSE'],
     ['available', 'https://github.com/ZrW00/MEAL/tree/muse-release/docs'],
     ['available', '#bibtex'],

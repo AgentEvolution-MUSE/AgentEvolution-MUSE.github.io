@@ -2,7 +2,7 @@
 
 核对日期：2026-11-26。范围：网页 Spectrum 的 53 项代表工作。
 
-来源：`/Users/hongboqiu/Downloads/MUSE_Arxiv/main.bib`、同目录 `main.tex`、`figs/theoretical_framework/spectrum_representative_work.pdf`。
+来源（相对于另行提供的论文源码目录）：`MUSE_Arxiv/main.bib`、同目录 `main.tex`、`figs/theoretical_framework/spectrum_representative_work.pdf`。
 
 链接来源：11 项直接复制 BibTeX URL，27 项按原文 arXiv 编号生成链接，15 项按标题、作者、出版信息补查。
 
