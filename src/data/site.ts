@@ -97,7 +97,8 @@ export const resources: Resource[] = [
   {
     label: 'Paper',
     description: 'Read the full paper.',
-    status: 'coming-soon',
+    status: 'available',
+    href: 'https://arxiv.org/abs/2611.38731',
   },
   {
     label: 'Code',
@@ -108,12 +109,14 @@ export const resources: Resource[] = [
   {
     label: 'Documentation',
     description: 'Follow setup and extension guides.',
-    status: 'coming-soon',
+    status: 'available',
+    href: 'https://github.com/ZrW00/MEAL/tree/muse-release/docs',
   },
   {
     label: 'BibTeX',
     description: 'Cite MUSE in your research.',
-    status: 'coming-soon',
+    status: 'available',
+    href: '#bibtex',
   },
 ];
 
@@ -173,3 +176,10 @@ export const evolutionStrategy: EvolutionStrategyComponent[] = [
     accent: 'blue',
   },
 ];
+
+export const bibtex = `@article{wu2026metacognitive,
+  title={Metacognitive Unison Self-Evolution},
+  author={Wu, Zongru and Qiu, Hongbo and Ren, Yi and Li, Bobo and Ju, Tianjie and Koa, Kelvin J. L. and Hsu, Wynne and Lee, Mong Li and Fei, Hao and Zhang, Zhuosheng and Liu, Gongshen and Wooldridge, Michael and Wu, Shengqiong},
+  journal={arXiv preprint arXiv:2611.38731},
+  year={2026}
+}`;

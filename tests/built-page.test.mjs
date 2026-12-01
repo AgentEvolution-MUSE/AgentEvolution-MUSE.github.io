@@ -211,7 +211,7 @@ test('renders the complete six-component evolutionary architecture topology', ()
     ],
   );
   assert.equal((html.match(/architecture-flow-pulse/g) ?? []).length >= 7, true);
-  assert.doesNotMatch(html, /Technical architecture|citation-title|Copy BibTeX/);
+  assert.doesNotMatch(html, /Technical architecture|citation-title/);
   assert.doesNotMatch(html, /class="architecture-figure/);
   assert.doesNotMatch(html, /data-architecture-stage=/);
 });
@@ -226,7 +226,11 @@ test('renders stable repeated structures and truthful resource states', () => {
   assert.doesNotMatch(html, /id="method"|href="#method"|data-method-system|Three Mechanisms for Stage-4 Evolution/);
   assert.match(html, /href="#architecture">Explore the architecture/);
   assert.doesNotMatch(html, /href=""/);
-  assert.match(html, /Coming Soon/);
+  assert.doesNotMatch(html, /Coming Soon/);
+  assert.match(html, /href="https:\/\/arxiv.org\/abs\/2611.38731"/);
+  assert.match(html, /href="https:\/\/github.com\/ZrW00\/MEAL\/tree\/muse-release\/docs"/);
+  assert.match(html, /data-copy-bibtex/);
+  assert.equal((html.match(/@article\{wu2026metacognitive/g) ?? []).length, 1);
   assert.doesNotMatch(html, /<footer/);
 });
 

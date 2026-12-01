@@ -65,15 +65,13 @@ test('defines institution logos in publication order', () => {
   );
 });
 
-test('keeps unpublished resources non-navigable', () => {
-  assert.equal(resources.length, 4);
-  const code = resources.find(resource => resource.label === 'Code');
-  assert.equal(code.status, 'available');
-  assert.equal(code.href, 'https://github.com/AgentEvolution-MUSE/MUSE');
-  for (const resource of resources.filter(resource => resource.label !== 'Code')) {
-    assert.equal(resource.status, 'coming-soon');
-    assert.equal(resource.href, undefined);
-  }
+test('links all published project resources', () => {
+  assert.deepEqual(resources.map(({ status, href }) => [status, href]), [
+    ['available', 'https://arxiv.org/abs/2611.38731'],
+    ['available', 'https://github.com/AgentEvolution-MUSE/MUSE'],
+    ['available', 'https://github.com/ZrW00/MEAL/tree/muse-release/docs'],
+    ['available', '#bibtex'],
+  ]);
 });
 
 test('defines paper-aligned math and one coherent example across the six-tuple', () => {

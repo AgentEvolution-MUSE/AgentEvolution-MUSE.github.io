@@ -1,26 +1,64 @@
 ---
+import { BookOpen, ChevronDown, Copy } from '@lucide/astro';
 import GitHubMark from './GitHubMark.astro';
-import { resources } from '../data/site';
+import ArxivMark from './ArxivMark.astro';
+import { bibtex, resources } from '../data/site';
 ---
 
 <section id="resources" class="section-band resources-band" aria-labelledby="resources-title">
   <div class="container section-intro">
     <h2 id="resources-title" class="section-heading">Resources</h2>
   </div>
-
   <div class="container resource-list">
-    {resources.map((resource) => (
-      resource.status === 'available' && resource.href ? (
-        <a class="resource-row" href={resource.href} target="_blank" rel="noopener noreferrer">
-          <span><strong>{resource.label}</strong><small>{resource.description}</small></span>
-          <span class="resource-state resource-github-link"><GitHubMark />GitHub ↗</span>
-        </a>
-      ) : (
-        <div class="resource-row" aria-disabled="true">
-          <span><strong>{resource.label}</strong><small>{resource.description}</small></span>
-          <span class="resource-state">Coming Soon</span>
-        </div>
-      )
+    {resources.filter(resource => resource.label !== 'BibTeX').map((resource) => (
+      <a class="resource-row" href={resource.href} target="_blank" rel="noopener noreferrer">
+        <span><strong>{resource.label}</strong><small>{resource.description}</small></span>
+        <span class="resource-state resource-action">
+          {resource.label === 'Code' ? <GitHubMark /> : resource.label === 'Paper' ? <ArxivMark /> : <BookOpen aria-hidden="true" />}
+          {resource.label === 'Code' ? 'GitHub' : resource.label === 'Paper' ? 'arXiv' : 'Read docs'} ↗
+        </span>
+      </a>
     ))}
+    <details id="bibtex" class="resource-citation" open>
+      <summary class="resource-row">
+        <span><strong>BibTeX</strong><small>Cite MUSE in your research.</small></span>
+        <span class="resource-state resource-action">Citation <ChevronDown aria-hidden="true" /></span>
+      </summary>
+      <div class="citation-content">
+        <div class="citation-toolbar">
+          <span data-copy-status role="status" aria-live="polite"></span>
+          <button type="button" class="citation-copy" data-copy-bibtex><Copy size={16} aria-hidden="true" />Copy BibTeX</button>
+        </div>
+        <pre tabindex="0" aria-label="BibTeX citation"><code data-bibtex>{bibtex}</code></pre>
+      </div>
+    </details>
   </div>
 </section>
+
+<script>
+  const citation = document.querySelector<HTMLDetailsElement>('#bibtex');
+  const revealCitation = () => { if (citation) citation.open = true; };
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#bibtex"]').forEach(link => {
+    link.addEventListener('click', revealCitation);
+  });
+  const revealFromHash = () => { if (location.hash === '#bibtex') revealCitation(); };
+  window.addEventListener('hashchange', revealFromHash);
+  revealFromHash();
+
+  document.querySelector<HTMLButtonElement>('[data-copy-bibtex]')?.addEventListener('click', async () => {
+    const code = document.querySelector<HTMLElement>('[data-bibtex]');
+    const status = document.querySelector<HTMLElement>('[data-copy-status]');
+    if (!code || !status) return;
+    try {
+      await navigator.clipboard.writeText(code.textContent ?? '');
+      status.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      status.textContent = 'Select and copy the citation below.';
+    }
+  });
+</script>

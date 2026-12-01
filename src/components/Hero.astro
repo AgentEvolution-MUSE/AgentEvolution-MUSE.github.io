@@ -1,5 +1,7 @@
 ---
 import GitHubMark from './GitHubMark.astro';
+import ArxivMark from './ArxivMark.astro';
+import { Quote } from '@lucide/astro';
 import { affiliations, authors, resources, site } from '../data/site';
 ---
 
@@ -40,17 +42,10 @@ import { affiliations, authors, resources, site } from '../data/site';
 
     <div class="hero-actions" aria-label="Project resources">
       {resources.filter((resource) => resource.label !== 'Documentation').map((resource) => (
-        resource.status === 'available' && resource.href ? (
-          <a class="resource-button resource-button-github" href={resource.href} target="_blank" rel="noopener noreferrer" aria-label="View MUSE code on GitHub (opens in a new tab)">
-            <GitHubMark />
-            <strong>GitHub</strong>
-          </a>
-        ) : (
-        <button class="resource-button" type="button" disabled title={`${resource.label} is coming soon`}>
-          <strong>{resource.label}</strong>
-          <small>Coming Soon</small>
-        </button>
-        )
+        <a class:list={['resource-button', { 'resource-button-github': resource.label === 'Code' }]} href={resource.href} target={resource.label === 'BibTeX' ? undefined : '_blank'} rel={resource.label === 'BibTeX' ? undefined : 'noopener noreferrer'}>
+          {resource.label === 'Code' ? <GitHubMark /> : resource.label === 'Paper' ? <ArxivMark /> : <Quote aria-hidden="true" />}
+          <strong>{resource.label === 'Code' ? 'GitHub' : resource.label}</strong>
+        </a>
       ))}
     </div>
   </div>
