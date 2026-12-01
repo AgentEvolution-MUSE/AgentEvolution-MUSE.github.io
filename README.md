@@ -2,7 +2,7 @@
 
 Source for the public project website of **MUSE: Metacognitive Unison Self-Evolution**, built with Astro and TypeScript.
 
-[Website](https://agentevolution-muse.github.io/) · [Paper](https://arxiv.org/abs/2611.38731) · [MUSE implementation](https://github.com/AgentEvolution-MUSE/MUSE) · [Development documentation](https://github.com/ZrW00/MEAL/tree/muse-release/docs)
+[Website](https://agentevolution-muse.github.io/) · [Paper](https://arxiv.org/abs/2611.38731) · [MUSE implementation](https://github.com/AgentEvolution-MUSE/MUSE) · [Development documentation](https://github.com/AgentEvolution-MUSE/MUSE/tree/main/docs)
 
 This repository contains the research website, interactive figures, and presentation data. For the MUSE system implementation and setup instructions, follow the links above.
 

@@ -70,7 +70,7 @@ test('links all published project resources', () => {
     ['available', 'https://arxiv.org/abs/2611.38731'],
     ['available', 'https://huggingface.co/papers/2611.38731'],
     ['available', 'https://github.com/AgentEvolution-MUSE/MUSE'],
-    ['available', 'https://github.com/ZrW00/MEAL/tree/muse-release/docs'],
+    ['available', 'https://github.com/AgentEvolution-MUSE/MUSE/tree/main/docs'],
     ['available', '#bibtex'],
   ]);
 });

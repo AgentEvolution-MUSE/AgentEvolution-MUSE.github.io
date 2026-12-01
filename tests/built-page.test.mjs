@@ -228,7 +228,7 @@ test('renders stable repeated structures and truthful resource states', () => {
   assert.doesNotMatch(html, /href=""/);
   assert.doesNotMatch(html, /Coming Soon/);
   assert.match(html, /href="https:\/\/arxiv.org\/abs\/2611.38731"/);
-  assert.match(html, /href="https:\/\/github.com\/ZrW00\/MEAL\/tree\/muse-release\/docs"/);
+  assert.match(html, /href="https:\/\/github.com\/AgentEvolution-MUSE\/MUSE\/tree\/main\/docs"/);
   assert.match(html, /data-copy-bibtex/);
   assert.equal((html.match(/@article\{wu2026metacognitive/g) ?? []).length, 1);
   assert.doesNotMatch(html, /<footer/);

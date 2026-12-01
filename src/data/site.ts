@@ -116,7 +116,7 @@ export const resources: Resource[] = [
     label: 'Documentation',
     description: 'Follow setup and extension guides.',
     status: 'available',
-    href: 'https://github.com/ZrW00/MEAL/tree/muse-release/docs',
+    href: 'https://github.com/AgentEvolution-MUSE/MUSE/tree/main/docs',
   },
   {
     label: 'BibTeX',
