@@ -2,22 +2,13 @@
 import GitHubMark from './GitHubMark.astro';
 import ArxivMark from './ArxivMark.astro';
 import { Quote } from '@lucide/astro';
+import OverviewVideo from './OverviewVideo.astro';
 import { affiliations, authors, resources, site } from '../data/site';
 ---
 
-<section id="overview" class="hero section-band">
-  <div class="hero-visual" aria-hidden="true">
-    <img
-      src="/assets/images/figures/Spectrum-2.svg"
-      alt=""
-      width="1296.31"
-      height="559.38"
-      loading="eager"
-      fetchpriority="high"
-    />
-  </div>
-
-  <div class="hero-content container">
+<section id="overview" class="hero hero-paper section-band">
+  <div class="hero-paper-grid container">
+  <div class="hero-content hero-paper-copy">
     <h1><span>{site.name}</span><small>{site.paperTitle}</small></h1>
     <p class="hero-deck">
       From Human-Engineered Maintenance to Recursive Meta-Evolution
@@ -59,4 +50,25 @@ import { affiliations, authors, resources, site } from '../data/site';
       </a>
     </div>
   </div>
+  <figure class="hero-paper-video">
+    <OverviewVideo />
+  </figure>
+  </div>
 </section>
+
+<style is:global>
+  .hero.hero-paper { background: #fbfcfd; }
+  .hero-paper-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr); gap: clamp(24px, 3vw, 44px); align-items: center; padding: clamp(48px, 8vh, 96px) 0; }
+  .hero.hero-paper .hero-paper-copy { width: auto; padding: 0; }
+  .hero-paper-video { margin: 0; }
+  .hero.hero-paper h1 small { font-size: clamp(1.2rem, 1.85vw, 1.55rem); }
+  .hero-paper .hero-actions { flex-wrap: wrap; }
+  .hero-paper .resource-button { padding-inline: 14px; }
+  .hero-paper .hero-deck { font-size: clamp(0.95rem, 1.22vw, 1.06rem); }
+  @media (min-width: 961px) {
+    .hero.hero-paper h1 small, .hero-paper .hero-deck { max-width: none; white-space: nowrap; }
+  }
+  @media (max-width: 960px) {
+    .hero-paper-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,187 +1,254 @@
 ---
-import { ArrowLeft, ArrowRight, GitBranch, Layers, Target, Search } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import { spectrumStages, spectrumDimensions, workScopes, scopeLabels } from '../data/spectrum';
 import SpectrumWorkCard from './SpectrumWorkCard.astro';
-import SpectrumRadar from './SpectrumRadar.astro';
 import '../styles/spectrum.css';
-const dimensionIcons = [GitBranch, Target, Layers];
+
+// Plain-language reading of each stage, shown beside the paper's own dimension labels.
+const telling = [
+  { short: 'Human-Engineered', line: 'The agent is a fixed artifact. People decide when it changes, prepare what it learns from, and edit it by hand.', alt: 'A block locked inside an iron cage' },
+  { short: 'Accumulation', line: 'The agent starts keeping what it meets. Memory grows with every interaction, but nothing is optimized yet.', alt: 'An embryo fed by a stream of data' },
+  { short: 'Partial Self-Evolution', line: 'Optimization loops run on a schedule. The agent improves chosen parts against labels or verifiers that someone else set up.', alt: 'A child bending down, holding tools' },
+  { short: 'Metacognitive', line: 'The agent diagnoses its own gaps, decides whether evolving is worth it now, and builds its own practice. This is where MUSE stands.', alt: 'A figure walking upright, examining its own components' },
+  { short: 'Recursive', line: 'The agent rewrites how it evolves, not only what it knows. Recent systems take partial steps; the stage itself is still open.', alt: 'A figure standing on an infinity sign' },
+];
+const tints = ['#e6e9ed', '#e9eee9', '#f1efe6', '#fff1df', '#eceaf4'];
 const mechanisms = [
   ['Metacognitive gating', 'Determines when to evolve and routes optimization demands.'],
   ['Interaction-grounded self-supervision', 'Derives supplementary tasks and rewards from interaction evidence.'],
   ['Coordinated component evolution', 'Refines and synchronizes the parametric core and symbolic assets.'],
 ];
+const stages = spectrumStages.map((stage, i) => ({ ...stage, ...telling[i], bg: tints[i] }));
 ---
-<section id="spectrum" class="section-band spectrum-band" aria-labelledby="spectrum-title" data-motion-group="spectrum">
-  <div class="container section-intro">
-    <h2 id="spectrum-title" class="section-heading">The Five-Stage Evolutionary Spectrum</h2>
-    <p>Each stage builds on the requirements of earlier stages across evolutionary autonomy (EA), supervision autonomy (SA), and optimization scope and coordination (SC).</p>
-  </div>
-  <div class="container spectrum-explorer" data-spectrum-explorer>
-    <div class="spectrum-toolbar">
-      <span class="spectrum-guide">Five stages. One evolving landscape.</span>
-      <div class="spectrum-views" role="group" aria-label="Spectrum view">
-        <button type="button" data-spectrum-view="explore" aria-pressed="true">Explore stages</button>
-        <button type="button" data-spectrum-view="compare" aria-pressed="false">Compare all</button>
+<section id="spectrum" class="section-band spectrum-band sx" aria-labelledby="spectrum-title" data-motion-group="spectrum">
+  <div class="sx-pin" data-spectrum-explorer>
+    <div class="sx-scene" data-sx-scene style={`--sx-bg:${stages[0].bg}`}>
+      <div class="container sx-title">
+        <h2 id="spectrum-title" class="section-heading">The Five-Stage Evolutionary Spectrum</h2>
+        <p>Each stage builds on the requirements of earlier stages across evolutionary autonomy (EA), supervision autonomy (SA), and optimization scope and coordination (SC).</p>
       </div>
-    </div>
-    <div data-spectrum-explore>
-      <div class="spectrum-tabs" role="tablist" aria-label="Evolutionary stages">
-        {spectrumStages.map(stage => <button type="button" role="tab" id={`stage-tab-${stage.id}`} aria-controls={`stage-panel-${stage.id}`}
-          aria-selected={stage.id === 4 ? 'true' : 'false'} tabindex={stage.id === 4 ? 0 : -1}
-          style={`--stage-color:${stage.color};--stage-tint:${stage.tint}`} data-stage-tab={stage.id}>
-          <span class="spectrum-art"><img src={`/assets/images/stages/stage${stage.id}.svg`} width="120" height="120" alt="" loading="lazy" /></span>
-          <span class="spectrum-step"><span>{String(stage.id).padStart(2, '0')}</span></span>
-          <strong>{stage.title}</strong>
-          <span class="spectrum-tab-caption">{stage.id === 4 ? 'Our prototype' : stage.id === 5 ? 'Research frontier' : `${stage.works.length} representative works`}</span>
-        </button>)}
-      </div>
-      {spectrumStages.map(stage => <div class="spectrum-panel" role="tabpanel" id={`stage-panel-${stage.id}`} aria-labelledby={`stage-tab-${stage.id}`}
-        tabindex="0" data-stage-panel={stage.id} data-active={stage.id === 4 || undefined}
-        style={`--stage-color:${stage.color};--stage-tint:${stage.tint}`}>
-        <header class="spectrum-panel-heading">
-          <div><p class="eyebrow">Evolution {stage.id}.0</p><h3>{stage.title}</h3></div>
-          <div class="spectrum-pagination"><span>{String(stage.id).padStart(2, '0')} / 05</span>
-            <button type="button" data-stage-prev disabled={stage.id === 1} aria-label="Previous evolution stage"><ArrowLeft size={18} /></button>
-            <button type="button" data-stage-next disabled={stage.id === 5} aria-label="Next evolution stage"><ArrowRight size={18} /></button>
+
+      <ol class="container sx-walk" role="tablist" aria-label="Evolutionary stages">
+        {stages.map(stage => <li>
+          <button type="button" role="tab" id={`stage-tab-${stage.id}`} aria-controls={`stage-panel-${stage.id}`} aria-selected={stage.id === 1 ? 'true' : 'false'}
+            style={`--stage-color:${stage.color}`} data-stage-tab={stage.id}>
+            <span class="sx-fig"><img src={`/assets/images/stages/stage${stage.id}.svg`} alt={stage.alt} loading="lazy" /></span>
+            <span class="sx-tick" aria-hidden="true"></span>
+            <b>{stage.id}.0</b>
+            <span class="sx-label">{stage.short}</span>
+          </button>
+        </li>)}
+      </ol>
+
+      <div class="sx-panels">
+        {stages.map(stage => <article class="sx-stage" role="tabpanel" id={`stage-panel-${stage.id}`} aria-labelledby={`stage-tab-${stage.id}`}
+          data-stage-panel={stage.id} data-active={stage.id === 1 || undefined} style={`--stage-color:${stage.color};--stage-tint:${stage.tint};--sx-bg:${stage.bg}`}>
+          <div class="container sx-stage-grid">
+            <div class="sx-about">
+              <p class="sx-no">Stage {stage.id}</p>
+              <h3>{stage.title}</h3>
+              <p class="sx-line">{stage.line}</p>
+              <dl>{spectrumDimensions.map(([code, title], index) => <div>
+                <dt><span>{code}</span> {title}</dt><dd>{stage.dimensions[index]}</dd>
+              </div>)}</dl>
+            </div>
+
+            <div class="sx-works spectrum-works" data-sx-works>
+              {stage.id < 4 ? <>
+                <h4>Representative Works <span>{stage.works.length}</span></h4>
+                <div class="sx-works-list" data-sx-list>
+                  {(stage.id === 1 ? ['Historical systems'] : scopeLabels).map(scope => {
+                    const works = stage.works.filter(work => stage.id === 1 || workScopes[work] === scope);
+                    return works.length > 0 && <div class="spectrum-work-group" data-work-group={scope}>
+                      <h5><span class:list={['scope-dot', `scope-${scope.toLowerCase()}`]}></span>{scope}<span>{works.length}</span></h5>
+                      <ul class="spectrum-work-grid">{works.map(work => <SpectrumWorkCard name={work} scope={scope} />)}</ul>
+                    </div>;
+                  })}
+                </div>
+                <button type="button" class="sx-more" data-sx-more data-count={stage.works.length} hidden>See all {stage.works.length} works</button>
+              </> : stage.id === 4 ? <div class="sx-muse">
+                <img src="/assets/images/branding/muse-favicon-transparent.png" width="64" height="64" alt="MUSE" />
+                <h4>MUSE, our prototype</h4>
+                <ol>{mechanisms.map(([name, description]) => <li><strong>{name}</strong><span>{description}</span></li>)}</ol>
+                <a class="sx-link" href="#architecture">Explore the architecture <ArrowRight size={17} /></a>
+              </div> : <div class="sx-frontier">
+                <h4>No system stands here yet</h4>
+                <p>{stage.note} Recent work lets parts of the strategy evolve, but none meets every Stage 5 requirement.</p>
+                <a class="sx-link" href="#horizon">What is still missing <ArrowRight size={17} /></a>
+              </div>}
+            </div>
           </div>
-        </header>
-        <div class="spectrum-panel-content">
-          <div class="spectrum-capabilities">
-            <p class="spectrum-subheading">Capability profile</p>
-            <SpectrumRadar stage={stage.id} title={stage.title} />
-            <dl>{spectrumDimensions.map(([code, title], index) => { const Icon = dimensionIcons[index]; return <div class="spectrum-capability" data-capability-dimension={code} id={`stage-${stage.id}-dimension-${code}`}>
-              <span class="spectrum-dimension-icon"><Icon size={19} aria-hidden="true" /></span>
-              <div><dt><span>{code}</span> {title}</dt><dd>{stage.dimensions[index]}</dd></div>
-            </div>; })}</dl>
-          </div>
-          <div class="spectrum-works" data-representative-landscape>
-            {stage.id < 4 ? <>
-              <div class="spectrum-works-heading"><h4>Representative Works</h4><span data-work-count aria-live="polite">{stage.works.length} works</span></div>
-              <div class="spectrum-work-controls">
-                <label class="spectrum-search"><Search size={16} aria-hidden="true" /><input type="search" placeholder="Find a work…" aria-label={`Search Stage ${stage.id} works`} data-work-search /></label>
-                {stage.id === 3 && <div class="spectrum-filters" role="group" aria-label="Filter by primary optimization scope">
-                  {['All', ...scopeLabels].map(scope => <button type="button" data-work-filter={scope} aria-pressed={scope === 'All' ? 'true' : 'false'}>{scope}</button>)}
-                </div>}
-              </div>
-              {(stage.id === 1 ? ['Historical systems'] : scopeLabels).map(scope => {
-                const works = stage.works.filter(work => stage.id === 1 || workScopes[work] === scope);
-                return works.length > 0 && <div class="spectrum-work-group" data-work-group={scope}>
-                  <h5><span class:list={['scope-dot', `scope-${scope.toLowerCase()}`]}></span>{scope}<span>{works.length}</span></h5>
-                  <ul class="spectrum-work-grid">{works.map(work => <SpectrumWorkCard name={work} scope={scope} />)}</ul>
-                </div>;
-              })}
-              <p class="spectrum-empty" data-work-empty hidden>No matching works. Try another name or scope.</p>
-              {stage.id === 3 && <button class="spectrum-expand-works" type="button" data-work-expand aria-expanded="false" hidden>Show all 37 works <ArrowRight size={16} aria-hidden="true" /></button>}
-            </> : stage.id === 4 ? <div class="spectrum-muse-feature">
-              <div class="spectrum-feature-top"><img src="/assets/images/branding/muse-favicon-transparent.png" width="72" height="72" alt="MUSE" /></div>
-              <div class="spectrum-mechanism-flow">{mechanisms.map(([name, description], index) => <div><span>0{index + 1}</span><div><strong>{name}</strong><p>{description}</p></div></div>)}</div>
-              <a class="spectrum-method-link" href="#architecture">Explore the architecture <ArrowRight size={17} /></a>
-            </div> : <div class="spectrum-frontier">
-              <span class="spectrum-infinity" aria-hidden="true">∞</span>
-              <p class="spectrum-subheading">An open research frontier</p>
-              <h4>Evolving how agents evolve</h4>
-              <div class="spectrum-meta-loop"><span>Agent</span><span aria-hidden="true">↔</span><span>Evolutionary strategy</span></div>
-              <p>{stage.note}</p>
-            </div>}
-          </div>
-        </div>
-      </div>)}
-    </div>
-    <div class="spectrum-comparison" data-spectrum-compare hidden>
-      <div class="spectrum-comparison-scroll" tabindex="0" role="region" aria-label="Compare the five stages; scroll horizontally on small screens">
-        <table><caption>Capabilities across the five stages</caption><thead><tr><th scope="col">Dimension</th>{spectrumStages.map(stage => <th scope="col" style={`--stage-color:${stage.color};--stage-tint:${stage.tint}`}><span>Evolution {stage.id}.0</span><strong>{stage.title}</strong><button type="button" data-compare-stage={stage.id}>Explore <ArrowRight size={14} /></button></th>)}</tr></thead>
-          <tbody>{spectrumDimensions.map(([code, name], index) => <tr><th scope="row"><span>{code}</span>{name}</th>{spectrumStages.map(stage => <td style={`--stage-tint:${stage.tint}`}>{stage.dimensions[index]}</td>)}</tr>)}</tbody>
-        </table>
+        </article>)}
       </div>
     </div>
   </div>
 </section>
+
+<style is:global>
+  .sx { --sx-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif; }
+  .section-band.spectrum-band.sx { padding: 0; }
+
+  /* The title, the walk and one stage stay pinned; scrolling moves through the five stages. */
+  .sx-pin { height: 520vh; }
+  .sx-scene { position: sticky; top: var(--header-height); display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: calc(100vh - var(--header-height)); height: calc(100svh - var(--header-height)); min-height: 620px; overflow: hidden; background: var(--sx-bg); transition: background-color 0.6s ease; }
+  .sx-title { padding-top: clamp(16px, 3.2vh, 34px); }
+  .sx-title h2 { margin-bottom: 8px; font-size: clamp(1.5rem, 2.4vw, 2.2rem); }
+  .sx-title p { max-width: 62rem; margin: 0; font-size: 0.95rem; line-height: 1.5; }
+
+  .sx-walk { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 6px auto 0; padding: 0; list-style: none; }
+  .sx-walk li { display: flex; min-width: 0; }
+  .sx-walk button { display: grid; flex: 1; grid-template-rows: clamp(70px, 13vh, 116px) 16px auto auto; justify-items: center; min-width: 0; padding: 0 4px; border: 0; background: none; color: #5b6471; cursor: pointer; font-family: var(--sx-display); }
+  .sx-fig { display: flex; width: 100%; height: 100%; min-height: 0; align-items: flex-end; justify-content: center; }
+  .sx-fig img { width: auto; max-width: 92%; height: 100%; object-fit: contain; object-position: bottom; opacity: 0.16; filter: grayscale(1); transform: translateX(-28px); transition: opacity 0.6s ease, filter 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .sx-walk li:nth-child(1) img { height: 62%; }
+  .sx-walk li:nth-child(2) img { height: 66%; }
+  .sx-walk li:nth-child(3) img { height: 78%; }
+  .sx-walk button[data-arrived] img { opacity: 0.5; filter: grayscale(0.8); transform: none; }
+  .sx-walk button[aria-selected='true'] img { opacity: 1; filter: none; transform: none; }
+  .sx-tick { position: relative; width: 100%; height: 16px; }
+  .sx-tick::before { content: ''; position: absolute; top: 7px; right: 0; left: 0; height: 1.5px; background: #161a21; }
+  .sx-tick::after { content: ''; position: absolute; top: 3px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border: 1.5px solid #161a21; border-radius: 50%; background: var(--sx-bg); transition: transform 0.3s, background-color 0.3s; }
+  .sx-walk button[aria-selected='true'] .sx-tick::after { border-color: var(--stage-color); background: var(--stage-color); transform: scale(1.5); }
+  .sx-walk b { margin-top: 2px; color: #161a21; font-size: 0.92rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .sx-label { overflow: hidden; max-width: 100%; font-size: 0.84rem; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+  .sx-walk button[aria-selected='true'] .sx-label { color: #161a21; font-weight: 600; }
+
+  /* One stage at a time, all the same height. */
+  .sx-panels { position: relative; min-height: 0; margin-top: 14px; border-top: 1px solid rgb(22 26 33 / 14%); }
+  .sx-stage { position: absolute; inset: 0; padding: clamp(14px, 2.6vh, 26px) 0 18px; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s; }
+  .sx-stage[data-active] { opacity: 1; visibility: visible; transition: opacity 0.45s ease; }
+  .sx-stage-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 72px); height: 100%; min-height: 0; }
+  .sx-about { min-height: 0; overflow: hidden; }
+  .sx-no { margin: 0 0 4px; color: var(--stage-color); font-family: var(--sx-display); font-size: 0.98rem; font-weight: 700; }
+  .sx-about h3 { margin: 0 0 10px; font-size: clamp(1.5rem, 2.5vw, 2.3rem); line-height: 1.02; letter-spacing: -0.025em; }
+  .sx-line { margin: 0 0 12px; color: var(--ink); font-family: 'Source Serif 4 Variable', Georgia, serif; font-size: 1.02rem; line-height: 1.45; }
+  .sx-about dl { margin: 0; }
+  .sx-about dl > div { padding: 7px 0; border-top: 1px solid rgb(22 26 33 / 14%); }
+  .sx-about dt { color: var(--ink-soft); font-size: 0.78rem; }
+  .sx-about dt span { color: var(--stage-color); font-weight: 700; }
+  .sx-about dd { margin: 1px 0 0; color: var(--ink); font-family: var(--sx-display); font-size: 0.98rem; font-weight: 650; }
+
+  .sx-works { position: relative; display: flex; min-height: 0; flex-direction: column; }
+  .sx-works h4 { flex: none; margin: 0 0 12px; font-family: var(--sx-display); font-size: 1.12rem; font-weight: 650; }
+  .sx-works h4 span { margin-left: 6px; color: var(--ink-soft); font-weight: 400; }
+  .sx-works-list { flex: 1; min-height: 0; overflow: hidden; }
+  .sx-works[data-expanded] .sx-works-list { overflow-y: auto; padding-right: 8px; overscroll-behavior: contain; }
+  .sx-works[data-clipped]:not([data-expanded]) .sx-works-list { -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
+  .sx-works .spectrum-work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sx-works .spectrum-work-group h5 { font-size: 0.8rem; }
+  .sx-works .spectrum-work-card { padding: 10px 12px; }
+  .sx-more { flex: none; align-self: flex-start; margin-top: 10px; padding: 8px 18px; border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; font-family: var(--sx-display); font-size: 0.92rem; font-weight: 600; }
+  .sx-more:hover { background: var(--ink); color: #fff; }
+  .sx-more[hidden] { display: none; }
+  .js .sx-stage .spectrum-work-item { opacity: 0; transform: translateY(10px); }
+  .js .sx-stage[data-active] .spectrum-work-item { opacity: 1; transform: none; transition: opacity 0.4s ease, transform 0.4s ease; transition-delay: calc(var(--i, 0) * 45ms + 150ms); }
+
+  .sx-muse, .sx-frontier { align-self: start; padding: 22px 26px 24px; border-radius: 14px; background: #fff; }
+  .sx-muse { border: 1.5px solid #f0c89c; }
+  .sx-muse img { margin-bottom: 6px; }
+  .sx-muse ol { display: grid; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .sx-muse li { display: grid; gap: 2px; }
+  .sx-muse strong { font-family: var(--sx-display); font-size: 1.05rem; }
+  .sx-muse li span, .sx-frontier p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.5; }
+  .sx-frontier { border: 1.5px dashed #b9a6c9; background: rgb(255 255 255 / 60%); }
+  .sx-frontier p { max-width: 34rem; margin: 0 0 16px; }
+  .sx-link { display: inline-flex; align-items: center; gap: 8px; color: #9a3412; font-family: var(--sx-display); font-weight: 650; text-underline-offset: 4px; }
+
+  @media (max-width: 1000px) {
+    .sx-works .spectrum-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* Small screens: no pinning; the stages simply follow one another. */
+  @media (max-width: 760px) {
+    .sx-pin { height: auto; }
+    .sx-scene { position: static; display: block; height: auto; min-height: 0; padding-bottom: 8px; }
+    .sx-walk { position: sticky; z-index: 5; top: var(--header-height); background: var(--sx-bg); }
+    .sx-walk button { grid-template-rows: 64px 16px auto; }
+    .sx-label { display: none; }
+    .sx-stage { position: static; opacity: 1; visibility: visible; padding: 28px 0; }
+    .sx-stage + .sx-stage { border-top: 1px solid rgb(22 26 33 / 12%); }
+    .sx-stage-grid { grid-template-columns: 1fr; height: auto; }
+    .sx-works-list { overflow: visible; }
+    .sx-works .spectrum-work-grid { grid-template-columns: 1fr; }
+    .js .sx-stage .spectrum-work-item { opacity: 1; transform: none; }
+    .sx-more { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sx-scene, .sx-fig img, .sx-tick::after, .sx-stage, .js .sx-stage[data-active] .spectrum-work-item { transition: none; }
+  }
+</style>
+
 <script>
   const explorer = document.querySelector<HTMLElement>('[data-spectrum-explorer]');
   if (explorer) {
+    const scene = explorer.querySelector<HTMLElement>('[data-sx-scene]')!;
     const tabs = [...explorer.querySelectorAll<HTMLButtonElement>('[data-stage-tab]')];
     const panels = [...explorer.querySelectorAll<HTMLElement>('[data-stage-panel]')];
-    const views = [...explorer.querySelectorAll<HTMLButtonElement>('[data-spectrum-view]')];
-    let selected = 3;
-    const setView = (mode: string) => {
-      explorer.querySelector<HTMLElement>('[data-spectrum-explore]')!.hidden = mode !== 'explore';
-      explorer.querySelector<HTMLElement>('[data-spectrum-compare]')!.hidden = mode !== 'compare';
-      views.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.spectrumView === mode)));
+    const stacked = window.matchMedia('(max-width: 760px)');
+    let current = -1;
+
+    panels.forEach((panel) => panel.querySelectorAll<HTMLElement>('.spectrum-work-item').forEach((item, i) => item.style.setProperty('--i', String(Math.min(i, 14)))));
+
+    // Offer "See all" only where the list is taller than the panel.
+    const measure = () => panels.forEach((panel) => {
+      const works = panel.querySelector<HTMLElement>('[data-sx-works]');
+      const list = panel.querySelector<HTMLElement>('[data-sx-list]');
+      const more = panel.querySelector<HTMLButtonElement>('[data-sx-more]');
+      if (!works || !list || !more) return;
+      const clipped = !stacked.matches && list.scrollHeight > list.clientHeight + 4;
+      works.toggleAttribute('data-clipped', clipped || works.hasAttribute('data-expanded'));
+      more.hidden = !works.hasAttribute('data-clipped');
+    });
+    explorer.querySelectorAll<HTMLButtonElement>('[data-sx-more]').forEach((more) => more.addEventListener('click', () => {
+      const works = more.closest<HTMLElement>('[data-sx-works]')!;
+      const open = works.toggleAttribute('data-expanded');
+      more.textContent = open ? 'Show fewer' : `See all ${more.dataset.count} works`;
+      if (!open) works.querySelector<HTMLElement>('[data-sx-list]')!.scrollTop = 0;
+    }));
+
+    const select = (index: number) => {
+      if (index === current) return;
+      current = index;
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.toggleAttribute('data-arrived', i < index);
+      });
+      panels.forEach((panel, i) => panel.toggleAttribute('data-active', i === index));
+      scene.style.setProperty('--sx-bg', getComputedStyle(panels[index]).getPropertyValue('--sx-bg'));
+      requestAnimationFrame(measure);
     };
-    const select = (index: number, focus = false) => {
-      selected = Math.max(0, Math.min(tabs.length - 1, index));
-      tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === selected)); tab.tabIndex = i === selected ? 0 : -1; });
-      panels.forEach((panel, i) => { panel.hidden = i !== selected; panel.toggleAttribute('data-active', i === selected); });
-      const tab = tabs[selected], strip = tab.parentElement!;
-      if (strip.scrollWidth > strip.clientWidth) {
-        const left = strip.scrollLeft + tab.getBoundingClientRect().left - strip.getBoundingClientRect().left;
-        strip.scrollLeft = left - (strip.clientWidth - tab.offsetWidth) / 2;
+
+    const pinTop = () => parseFloat(getComputedStyle(scene).top) || 0;
+    const span = () => explorer.offsetHeight - scene.offsetHeight;
+    const onScroll = () => {
+      if (stacked.matches) {
+        let index = 0;
+        const line = window.innerHeight * 0.45;
+        panels.forEach((panel, i) => { if (panel.getBoundingClientRect().top <= line) index = i; });
+        select(index);
+        return;
       }
-      if (focus) tab.focus({ preventScroll: true });
+      const progress = Math.min(0.999, Math.max(0, (pinTop() - explorer.getBoundingClientRect().top) / span()));
+      select(Math.floor(progress * panels.length));
     };
-    views.forEach(button => button.addEventListener('click', () => { setView(button.dataset.spectrumView!); if(button.dataset.spectrumView === 'explore') select(selected); }));
-    explorer.querySelectorAll<HTMLButtonElement>('[data-compare-stage]').forEach(button => button.addEventListener('click', () => { setView('explore'); select(Number(button.dataset.compareStage) - 1, true); }));
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => select(index));
-      tab.addEventListener('keydown', event => {
-        const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length : event.key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : null;
-        if(next !== null) { event.preventDefault(); select(next, true); }
-      });
-    });
-    panels.forEach(panel => {
-      const profile = panel.querySelector<HTMLElement>('.spectrum-capabilities')!;
-      const highlightDimension = (code?: string) => {
-        profile.querySelectorAll<HTMLElement | SVGElement>('[data-radar-dimension], [data-capability-dimension], [data-radar-axis]').forEach(item => {
-          item.toggleAttribute('data-highlight', !!code && (item.dataset.radarDimension ?? item.dataset.capabilityDimension ?? item.dataset.radarAxis) === code);
-        });
-      };
-      profile.querySelectorAll<HTMLElement>('[data-radar-dimension], [data-capability-dimension]').forEach(item => {
-        const code = item.dataset.radarDimension ?? item.dataset.capabilityDimension;
-        item.addEventListener('pointerenter', () => highlightDimension(code));
-        item.addEventListener('pointerleave', () => highlightDimension(profile.querySelector<HTMLElement>('[data-radar-dimension]:focus')?.dataset.radarDimension));
-        item.addEventListener('focus', () => highlightDimension(code));
-        item.addEventListener('blur', () => highlightDimension());
-        item.addEventListener('click', () => highlightDimension(code));
-      });
-      panel.querySelector('[data-stage-prev]')?.addEventListener('click', () => select(selected - 1, true));
-      panel.querySelector('[data-stage-next]')?.addEventListener('click', () => select(selected + 1, true));
-      const search = panel.querySelector<HTMLInputElement>('[data-work-search]');
-      const filters = [...panel.querySelectorAll<HTMLButtonElement>('[data-work-filter]')];
-      const expand = panel.querySelector<HTMLButtonElement>('[data-work-expand]');
-      let scope = 'All';
-      let expanded = false;
-      const updateWorks = () => {
-        const query = search?.value.trim().toLowerCase() ?? '';
-        let count = 0, shown = 0;
-        panel.querySelectorAll<HTMLElement>('[data-work-group]').forEach(group => {
-          let matching = 0;
-          group.querySelectorAll<HTMLElement>('[data-work-name]').forEach(work => {
-            const matches = work.dataset.workSearchText!.toLowerCase().includes(query) && (scope === 'All' || work.dataset.workScope === scope);
-            if(matches) { matching++; count++; }
-            work.hidden = !matches || (!!expand && !expanded && !query && matching > (scope === 'All' ? 4 : 6));
-            if(!work.hidden) shown++;
-          });
-          group.hidden = matching === 0;
-          group.querySelector('h5 > span:last-child')!.textContent = String(matching);
-        });
-        const total = panel.querySelector('[data-work-count]');
-        if(total) total.textContent = `${shown < count ? `${shown} of ` : ''}${count} ${count === 1 ? 'work' : 'works'}`;
-        if(expand) {
-          expand.hidden = !!query || (shown === count && !expanded);
-          expand.setAttribute('aria-expanded', String(expanded));
-          expand.textContent = expanded ? 'Show fewer works ↑' : `Show all ${count} works ↓`;
-        }
-        const empty = panel.querySelector<HTMLElement>('[data-work-empty]');
-        if(empty) empty.hidden = count !== 0;
-      };
-      search?.addEventListener('input', updateWorks);
-      filters.forEach(button => button.addEventListener('click', () => { scope = button.dataset.workFilter!; expanded = false; filters.forEach(item => item.setAttribute('aria-pressed', String(item === button))); updateWorks(); }));
-      expand?.addEventListener('click', () => {
-        expanded = !expanded; updateWorks();
-        if(!expanded) panel.querySelector('.spectrum-works-heading')?.scrollIntoView({ block: 'nearest' });
-      });
-      updateWorks();
-    });
-    select(selected);
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => {
+      const top = stacked.matches
+        ? window.scrollY + panels[i].getBoundingClientRect().top - 160
+        : window.scrollY + explorer.getBoundingClientRect().top - pinTop() + span() * ((i + 0.15) / panels.length);
+      window.scrollTo({ top, behavior: 'smooth' });
+    }));
+
+    // ?stage=3&still pins one stage without scrolling (for previews).
+    const params = new URLSearchParams(window.location.search);
+    const want = Number(params.get('stage'));
+    if (params.has('still') && want >= 1 && want <= panels.length) {
+      explorer.style.height = 'auto';
+      scene.style.cssText += 'position: relative; top: 0; height: 734px;';
+      select(want - 1);
+    } else {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', () => { onScroll(); measure(); });
+      onScroll();
+    }
+    window.addEventListener('load', measure);
   }
 </script>

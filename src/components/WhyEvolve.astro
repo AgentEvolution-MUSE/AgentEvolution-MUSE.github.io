@@ -1,11 +1,15 @@
 ---
+import { Check, Lock, X } from '@lucide/astro';
+// Each deployment change is paired with what a frozen agent still does and how that fails.
+// The changes and agent types follow the paper's motivation; the two outcome columns are
+// illustrative one-line readings of them.
 const deploymentSignals = [
-  { index: '01', label: 'Changing environments', detail: 'Embodied robots' },
-  { index: '02', label: 'Zero-day attacks', detail: 'Safeguard agents' },
-  { index: '03', label: 'Growing users', detail: 'Lifelong mentors' },
-  { index: '04', label: 'API updates', detail: 'Coding agents' },
-  { index: '05', label: 'Policy changes', detail: 'Conversational agents' },
-  { index: '06', label: 'Novel strategies', detail: 'Game agents' },
+  { label: 'Changing environments', before: "The room matches the robot's map.", detail: 'Embodied robots', change: 'The room is rearranged.', frozen: 'Follows the map it was shipped with.', fail: 'Gets stuck' },
+  { label: 'Zero-day attacks', before: "Threats match the known signatures.", detail: 'Safeguard agents', change: 'A new kind of attack appears.', frozen: 'Checks only for threats it already knows.', fail: 'Stays silent' },
+  { label: 'Growing users', before: "The learner is a beginner.", detail: 'Lifelong mentors', change: 'The learner moves on to harder material.', frozen: 'Teaches at the level it started with.', fail: 'Stops helping' },
+  { label: 'API updates', before: "The API accepts the calls the agent learned.", detail: 'Coding agents', change: 'An API changes its schema.', frozen: 'Keeps calling the old function.', fail: 'Tool calls break' },
+  { label: 'Policy changes', before: "Answers follow the current policy.", detail: 'Conversational agents', change: 'A policy is revised.', frozen: 'Answers by the old rules.', fail: 'Gives outdated answers' },
+  { label: 'Novel strategies', before: "Opponents use known strategies.", detail: 'Game agents', change: 'Opponents find a new strategy.', frozen: 'Plays the same counter as before.', fail: 'Keeps losing' },
 ];
 
 const agentLayers = [
@@ -55,69 +59,222 @@ const iconBase = '/assets/images/figures/icons';
     </p>
   </div>
 
-  <div class="container why-evolve-contrast" aria-label="Dynamic deployment conditions create an adaptation gap for static agents">
-    <div class="why-evolve-side why-evolve-world" data-motion-item>
-      <div class="why-evolve-side-heading">
-        <span>Dynamic</span>
-        <h3>Open-Ended Deployment</h3>
+  <div class="container wy" data-wy data-phase="fail" aria-label="Dynamic deployment conditions create an adaptation gap for static agents">
+    <div class="wy-stage">
+      <div class="wy-time" aria-hidden="true">
+        <span>At release</span>
+        <i><b></b></i>
+        <span>After deployment</span>
       </div>
-      <ol>
-        {deploymentSignals.map((signal) => (
-          <li data-deployment-signal>
-            <span>{signal.index}</span>
-            <div>
-              <strong>{signal.label}</strong>
-              <small>{signal.detail}</small>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
 
-    <div class="why-evolve-gap" data-motion-item aria-hidden="true">
-      <span class="why-evolve-gap-arrow"></span>
-      <strong>Fail to<br />Adapt</strong>
-      <span class="why-evolve-gap-arrow"></span>
-    </div>
+      <div class="wy-grid">
+        <div class="wy-side wy-world" data-motion-item>
+          <p class="wy-tag"><i class="wy-live" aria-hidden="true"></i>Dynamic</p>
+          <h3>Open-Ended Deployment</h3>
+          <p class="wy-case"><strong data-wy-label>{deploymentSignals[0].label}</strong><span data-wy-detail>{deploymentSignals[0].detail}</span></p>
+          <div class="wy-state">
+            <p class="wy-before" data-wy-before>{deploymentSignals[0].before}</p>
+            <p class="wy-after" data-wy-change>{deploymentSignals[0].change}</p>
+          </div>
+        </div>
 
-    <div class="why-evolve-side why-evolve-agent" data-motion-item>
-      <div class="why-evolve-side-heading">
-        <span>Static</span>
-        <h3>Post-Deployment Agent</h3>
-      </div>
-      <ol>
-        {agentLayers.map((layer) => (
-          <li data-agent-layer>
-            <span class="agent-layer-icons" data-agent-symbol aria-hidden="true">
-              {layer.details.map((detail) => (
-                <span class="agent-layer-icon" data-agent-icon={detail.icon}>
-                  <img
-                    src={`${iconBase}/${detail.icon}`}
-                    alt=""
-                    width={detail.width}
-                    height={detail.height}
-                    loading="lazy"
-                  />
+        <div class="wy-link" data-motion-item>
+          <span class="wy-wire" aria-hidden="true"></span>
+          <span class="wy-badge wy-badge-ok" aria-hidden="true"><Check size={26} /></span>
+          <span class="wy-badge wy-badge-bad" aria-hidden="true"><X size={26} /></span>
+          <p class="wy-ok">Fits</p>
+          <p class="wy-bad">Fail to Adapt</p>
+          <p class="wy-result" data-wy-fail>{deploymentSignals[0].fail}</p>
+        </div>
+
+        <div class="wy-side wy-agent" data-motion-item>
+          <p class="wy-tag"><Lock size={13} aria-hidden="true" />Static</p>
+          <h3>Post-Deployment Agent</h3>
+          <p class="wy-case"><strong>Fixed at release</strong><span>nothing inside it changes</span></p>
+          <div class="wy-state">
+            <p data-wy-frozen>{deploymentSignals[0].frozen}</p>
+          </div>
+          <ol class="wy-layers">
+            {agentLayers.map((layer) => (
+              <li data-agent-layer>
+                <span class="wy-icons" data-agent-symbol aria-hidden="true">
+                  {layer.details.map((detail) => (
+                    <span data-agent-icon={detail.icon}>
+                      <img src={`${iconBase}/${detail.icon}`} alt="" width={detail.width} height={detail.height} loading="lazy" />
+                    </span>
+                  ))}
                 </span>
-              ))}
-            </span>
-            <div>
-              <strong>{layer.label}</strong>
-              <small>
-                {layer.details.map((detail) => <span data-agent-detail>{detail.label}</span>)}
-              </small>
-            </div>
+                <div>
+                  <strong>{layer.label}</strong>
+                  <small>{layer.details.map((detail) => <span data-agent-detail>{detail.label}</span>)}</small>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <ol class="wy-cases" aria-label="Deployment changes">
+        {deploymentSignals.map((signal, index) => (
+          <li data-deployment-signal>
+            <button type="button" data-wy-case={index} aria-pressed={index === 0 ? 'true' : 'false'}>{signal.label}</button>
           </li>
         ))}
       </ol>
     </div>
-  </div>
 
-  <div class="container why-evolve-answer" data-motion-item>
-    <span>Agent Evolution</span>
-    <p>
+    <p class="wy-answer" data-motion-item>
+      <strong>Agent Evolution</strong>
       Continuous post-deployment adaptation uses accumulated interaction evidence to improve
       environmental fitness and support capability development.
     </p>
+
+    <script type="application/json" data-wy-data set:html={JSON.stringify(deploymentSignals)} />
   </div>
 </section>
+
+<style is:global>
+  .why-evolve-band { padding: 84px 0; }
+  .why-evolve-band .section-intro { margin-bottom: 28px; }
+  .wy { --wy-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif; --wy-world: #2f6fb8; --wy-agent: #6b7480; --wy-ok: #2f9a68; --wy-fail: #c0392b; }
+
+  .wy-stage { padding: 22px clamp(18px, 3vw, 36px) 24px; border-radius: 18px; background: #fff; box-shadow: 0 10px 34px rgb(31 46 60 / 7%); }
+
+  .wy-time { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; margin-bottom: 22px; color: var(--ink-soft); font-family: var(--wy-display); font-size: 0.86rem; }
+  .wy-time span:first-child { color: var(--ink); font-weight: 650; transition: color 0.4s, font-weight 0.4s; }
+  .wy-time span:last-child { transition: color 0.4s; }
+  .wy-time i { position: relative; height: 4px; border-radius: 2px; background: #e4e8ed; }
+  .wy-time b { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 2px; background: var(--wy-world); transition: width 1.1s cubic-bezier(0.4, 0, 0.2, 1); }
+  .wy-time b::after { content: ''; position: absolute; top: -5px; right: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--wy-world); }
+  .wy:not([data-phase='fit']) .wy-time b { width: 100%; }
+  .wy:not([data-phase='fit']) .wy-time span:first-child { color: var(--ink-soft); font-weight: 400; }
+  .wy:not([data-phase='fit']) .wy-time span:last-child { color: var(--ink); font-weight: 650; }
+  .wy[data-phase='fit'] .wy-time b { transition: none; }
+
+  .wy-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 19vw, 230px) minmax(0, 1fr); align-items: stretch; }
+  .wy-side { display: flex; min-width: 0; flex-direction: column; padding: 20px 22px 22px; border-radius: 14px; }
+  .wy-world { background: #eaf2fb; }
+  .wy-agent { background: #f0f2f4; }
+  .wy-tag { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; margin: 0 0 10px; padding: 3px 11px; border-radius: 999px; color: #fff; font-family: var(--wy-display); font-size: 0.8rem; font-weight: 650; }
+  .wy-world .wy-tag { background: var(--wy-world); }
+  .wy-agent .wy-tag { background: var(--wy-agent); }
+  .wy-live { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: wy-live 1.6s ease-in-out infinite; }
+  @keyframes wy-live { 50% { opacity: 0.25; transform: scale(0.7); } }
+  .wy-side h3 { margin: 0 0 14px; font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.08; }
+  .wy-world h3 { color: #1d4f8a; }
+  .wy-case { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0 0 10px; }
+  .wy-case strong { color: var(--ink); font-family: var(--wy-display); font-size: 1.08rem; }
+  .wy-case span { color: var(--ink-soft); font-size: 0.86rem; }
+  .wy-state { position: relative; min-height: 78px; padding: 14px 16px; border-radius: 10px; background: #fff; }
+  .wy-state p { margin: 0; color: var(--ink); font-size: 1.05rem; line-height: 1.4; transition: opacity 0.45s ease, transform 0.45s ease; }
+  .wy-world .wy-state p { position: absolute; inset: 14px 16px auto; }
+  .wy-after { color: #17457d; font-weight: 650; opacity: 0; transform: translateY(10px); }
+  .wy:not([data-phase='fit']) .wy-before { opacity: 0; transform: translateY(-10px); }
+  .wy:not([data-phase='fit']) .wy-after { opacity: 1; transform: none; }
+  .wy:not([data-phase='fit']) .wy-world .wy-state { box-shadow: 0 0 0 2px var(--wy-world); transition: box-shadow 0.4s ease; }
+  .wy[data-swap] [data-wy-label], .wy[data-swap] [data-wy-detail], .wy[data-swap] [data-wy-frozen] { opacity: 0; }
+  [data-wy-label], [data-wy-detail], [data-wy-frozen] { transition: opacity 0.25s ease; }
+
+  .wy-layers { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .wy-layers li { display: flex; align-items: center; gap: 10px; }
+  .wy-icons { display: flex; flex: none; gap: 4px; filter: grayscale(0.7); }
+  .wy-icons img { width: 22px; height: 22px; object-fit: contain; }
+  .wy-layers strong { color: #3d4650; font-size: 0.84rem; }
+  .wy-layers small { margin-left: 6px; color: var(--ink-soft); font-size: 0.76rem; }
+  .wy-layers small span + span::before { content: ', '; }
+
+  .wy-link { position: relative; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 0 6px; text-align: center; }
+  .wy-wire { position: absolute; top: 50%; right: 0; left: 0; height: 3px; margin-top: -40px; background: var(--wy-ok); transition: background-color 0.4s ease; }
+  .wy-badge { position: relative; display: grid; grid-area: 1 / 1; place-items: center; width: 58px; height: 58px; border-radius: 50%; color: #fff; transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .wy-badge-ok { background: var(--wy-ok); }
+  .wy-badge-bad { background: var(--wy-fail); opacity: 0; transform: scale(0.4) rotate(-40deg); }
+  .wy-link p { margin: 0; grid-column: 1; font-family: var(--wy-display); transition: opacity 0.35s ease, transform 0.35s ease; }
+  .wy-ok, .wy-bad { grid-row: 2; font-size: clamp(1.05rem, 1.7vw, 1.4rem); font-weight: 700; white-space: nowrap; }
+  .wy-ok { color: var(--wy-ok); }
+  .wy-bad { color: var(--wy-fail); opacity: 0; }
+  .wy-result { grid-row: 3; min-height: 2.6em; color: var(--wy-fail); font-size: 1rem; font-weight: 600; line-height: 1.3; opacity: 0; transform: translateY(6px); }
+  .wy[data-phase='fail'] .wy-wire { background: repeating-linear-gradient(90deg, var(--wy-fail) 0 10px, transparent 10px 18px); }
+  .wy[data-phase='fail'] .wy-badge-ok { opacity: 0; transform: scale(0.4); }
+  .wy[data-phase='fail'] .wy-badge-bad { opacity: 1; transform: none; }
+  .wy[data-phase='fail'] .wy-ok { opacity: 0; }
+  .wy[data-phase='fail'] .wy-bad, .wy[data-phase='fail'] .wy-result { opacity: 1; transform: none; }
+  .wy[data-phase='changed'] .wy-wire { background: #d9a441; }
+
+  .wy-cases { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 22px 0 0; padding: 0; list-style: none; }
+  .wy-cases button { padding: 7px 15px; border: 1.5px solid #d5dbe2; border-radius: 999px; background: #fff; color: var(--ink-soft); cursor: pointer; font-family: var(--wy-display); font-size: 0.9rem; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+  .wy-cases button:hover { border-color: var(--ink); color: var(--ink); }
+  .wy-cases button[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: #fff; font-weight: 600; }
+
+  .wy-answer { max-width: 60rem; margin: 26px auto 0; color: var(--ink); font-size: 1.08rem; line-height: 1.6; text-align: center; }
+  .wy-answer strong { margin-right: 8px; color: #c2410c; font-family: var(--wy-display); font-size: 1.15rem; }
+
+  @media (max-width: 860px) {
+    .wy-grid { grid-template-columns: 1fr; gap: 0; }
+    .wy-link { padding: 18px 0; }
+    .wy-wire { top: 0; right: auto; bottom: 0; left: 50%; width: 3px; height: auto; margin: 0 0 0 -1.5px; }
+    .wy[data-phase='fail'] .wy-wire { background: repeating-linear-gradient(180deg, var(--wy-fail) 0 10px, transparent 10px 18px); }
+    .wy-link p { position: relative; padding: 0 8px; background: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wy-live { animation: none; }
+    .wy-time b, .wy-state p, .wy-badge, .wy-link p, .wy-wire { transition: none; }
+  }
+</style>
+
+<script>
+  type Case = { label: string; detail: string; before: string; change: string; frozen: string; fail: string };
+
+  const why = document.querySelector<HTMLElement>('[data-wy]');
+  if (why) {
+    const cases: Case[] = JSON.parse(why.querySelector('[data-wy-data]')!.textContent!);
+    const q = (name: string) => why.querySelector<HTMLElement>(`[data-wy-${name}]`)!;
+    const buttons = [...why.querySelectorAll<HTMLButtonElement>('[data-wy-case]')];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timers: number[] = [];
+    const later = (fn: () => void, ms: number) => { timers.push(window.setTimeout(fn, ms)); };
+    const clear = () => { timers.forEach(window.clearTimeout); timers = []; };
+
+    const fill = (index: number) => {
+      const item = cases[index];
+      q('label').textContent = item.label;
+      q('detail').textContent = item.detail;
+      q('before').textContent = item.before;
+      q('change').textContent = item.change;
+      q('frozen').textContent = item.frozen;
+      q('fail').textContent = item.fail;
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    };
+
+    // One case: everything fits at release, the world changes, the frozen agent fails. Then the next case.
+    const play = (index: number, loop: boolean) => {
+      clear();
+      why.setAttribute('data-swap', '');
+      later(() => {
+        why.dataset.phase = 'fit';
+        fill(index);
+        why.removeAttribute('data-swap');
+      }, 260);
+      later(() => { why.dataset.phase = 'changed'; }, 1900);
+      later(() => { why.dataset.phase = 'fail'; }, 3100);
+      if (loop) later(() => play((index + 1) % cases.length, true), 6400);
+    };
+
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+      if (reduceMotion) { fill(index); return; }
+      play(index, true);
+    }));
+
+    // ?case=4 pins one case in its final state (for previews).
+    const want = Number(new URLSearchParams(window.location.search).get('case'));
+    if (want >= 1 && want <= cases.length) {
+      fill(want - 1);
+    } else if (!reduceMotion && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        play(0, true);
+      }, { threshold: 0.4 });
+      observer.observe(why.querySelector('.wy-grid')!);
+    }
+  }
+</script>

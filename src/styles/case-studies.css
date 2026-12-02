@@ -13,7 +13,7 @@
 @keyframes case-edge-travel { to { stroke-dashoffset:-22; } }
 @media(prefers-reduced-motion:reduce) { .case-map [data-sequence-current],.case-map-connections [data-sequence-edge] { animation:none!important; } }
 .case-map-disclosure > summary { grid-template-columns:155px minmax(0,1fr) 24px; align-items:baseline; gap:20px; padding:22px 0; }
-.case-map-disclosure > summary > strong { font:600 1.08rem/1.4 'Source Serif 4 Variable',Georgia,serif; }
+.case-map-disclosure > summary > strong { font:600 1.08rem/1.4 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif; }
 .case-map-disclosure .rq-case-category { font-size:.76rem; }
 .case-map-scroll { overflow:auto; overscroll-behavior-inline:contain; margin:0 0 28px; border:1px solid #dbe4ec; border-radius:10px; background:white; }
 .case-map { position:relative; isolation:isolate; min-width:1020px; padding:24px 32px; }
@@ -27,7 +27,7 @@
 .case-map-task p { margin:0; font-size:.87rem; line-height:1.55; color:#2f475b; }
 .case-path-headings,.case-path-columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px; }
 .case-path-headings { padding:0 0 18px; }
-.case-path-headings h4,.case-mechanism-map h4 { font:600 1.06rem/1.4 'Source Serif 4 Variable',Georgia,serif; margin:0; }
+.case-path-headings h4,.case-mechanism-map h4 { font:600 1.06rem/1.4 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif; margin:0; }
 .case-path-headings h4 { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
 .case-path-headings h4 span { font:400 .69rem/1.4 'Inter Variable',sans-serif; color:#6c7e8d; }
 .case-app-band { --case-tint:#eff5fc; --case-accent:#5c84a3; margin:0 0 30px; }

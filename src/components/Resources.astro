@@ -33,6 +33,7 @@ import { bibtex, resources } from '../data/site';
       </div>
     </details>
   </div>
+  <p class="container back-to-top"><a href="#overview">Back to top ↑</a></p>
 </section>
 
 <script>
@@ -62,3 +63,9 @@ import { bibtex, resources } from '../data/site';
     }
   });
 </script>
+
+<style is:global>
+  .back-to-top { margin-top: 44px; text-align: center; }
+  .back-to-top a { display: inline-block; padding: 10px 22px; border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink); font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; text-decoration: none; transition: background-color 0.2s, color 0.2s; }
+  .back-to-top a:hover { background: var(--ink); color: #fff; }
+</style>
