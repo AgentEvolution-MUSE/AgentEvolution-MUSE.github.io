@@ -1,0 +1,39 @@
+---
+// A short look ahead, summarizing Section 7 of the paper.
+const points = [
+  ['What is missing', 'MUSE decides when to evolve and which component to update, but the rules it follows are fixed. A Stage 5 agent would also decide when those rules need revising, and which of them.'],
+  ['How it could be tested', 'Run the original and the revised strategy from the same starting point, on the same new tasks and budget, and keep the revision only if later adaptation improves.'],
+  ['Where this is heading', 'Deciding which knowledge belongs in weights and which in symbolic assets, keeping self-made supervision reliable, and tracking safety as changes accumulate over many rounds.'],
+];
+---
+
+<section id="horizon" class="section-band horizon-band" aria-labelledby="horizon-title">
+  <img class="horizon-figure" src="/assets/images/stages/stage5.svg" alt="" loading="lazy" />
+  <div class="container section-intro">
+    <h2 id="horizon-title" class="section-heading">Toward Stage 5</h2>
+  </div>
+  <div class="container">
+    <dl class="horizon-points">
+      {points.map(([term, text]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .horizon-band { overflow: hidden; padding: 84px 0; background: #eceaf4; }
+  .horizon-figure { position: absolute; right: clamp(-40px, 2vw, 60px); bottom: 0; width: auto; height: min(88%, 420px); opacity: 0.09; filter: brightness(0); pointer-events: none; }
+  .horizon-band :global(.section-intro) { position: relative; margin-bottom: 20px; }
+  .horizon-points { position: relative; max-width: 860px; margin: 0; }
+  .horizon-points > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 20px; padding: 16px 0; border-top: 1px solid rgb(22 26 33 / 18%); }
+  .horizon-points dt { color: var(--ink); font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif; font-size: 1.05rem; font-weight: 650; }
+  .horizon-points dd { margin: 0; color: var(--ink-soft); font-size: 1.02rem; line-height: 1.6; }
+  @media (max-width: 760px) {
+    .horizon-points > div { grid-template-columns: 1fr; gap: 6px; }
+    .horizon-figure { height: 40%; }
+  }
+</style>

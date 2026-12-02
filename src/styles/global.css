@@ -56,9 +56,10 @@ ol {
 h1,
 h2,
 h3 {
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
-  font-weight: 620;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 680;
   line-height: 1.08;
+  letter-spacing: -0.015em;
 }
 
 p {
@@ -670,7 +671,7 @@ a.resource-button:focus-visible { outline: 2px solid #315d82; outline-offset: 3p
 
 .why-evolve-side li > span {
   color: var(--accent);
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.08rem;
   font-weight: 650;
 }
@@ -788,7 +789,7 @@ a.resource-button:focus-visible { outline: 2px solid #315d82; outline-offset: 3p
 .why-evolve-gap strong {
   padding: 0 10px;
   flex: 0 0 auto;
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.12rem;
   font-weight: 650;
   line-height: 1.15;
@@ -1089,7 +1090,7 @@ a.resource-button:focus-visible { outline: 2px solid #315d82; outline-offset: 3p
 
 .formulation-detail-identity h3 {
   margin: 0 0 8px;
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.35rem;
   font-weight: 620;
   line-height: 1.15;
@@ -1166,7 +1167,7 @@ a.resource-button:focus-visible { outline: 2px solid #315d82; outline-offset: 3p
   padding: 12px 22px;
   border-bottom: 1px solid var(--rule);
   color: #4f5965;
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1rem;
   font-weight: 620;
 }
@@ -1198,7 +1199,7 @@ a.resource-button:focus-visible { outline: 2px solid #315d82; outline-offset: 3p
 .formulation-scenario-state h3 {
   margin: 5px 0 8px;
   color: var(--ink);
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.34rem;
   font-weight: 620;
   line-height: 1.1;
@@ -1411,7 +1412,7 @@ a.resource-button:focus-visible { outline: 2px solid #315d82; outline-offset: 3p
 }
 
 .evolution-process-label strong {
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(1.15rem, 1.8vw, 1.55rem);
   font-weight: 600;
   line-height: 1.2;
@@ -1474,7 +1475,7 @@ a.resource-button:focus-visible { outline: 2px solid #315d82; outline-offset: 3p
 .representative-landscape-intro h3 {
   max-width: 100%;
   margin: 0 0 16px;
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 600;
   line-height: 1.02;
 }
@@ -1556,7 +1557,7 @@ figcaption {
 
 .architecture-context strong {
   color: #88470e;
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.7rem;
   font-weight: 640;
   line-height: 1;
@@ -1632,7 +1633,7 @@ figcaption {
 
 .architecture-stage-meta strong {
   color: var(--architecture-accent);
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(1.5rem, 2.3vw, 2.25rem);
   font-weight: 650;
   line-height: 1;
@@ -1703,7 +1704,7 @@ figcaption {
 }
 
 .architecture-outcome strong {
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(1.35rem, 2.1vw, 2rem);
   font-weight: 560;
 }
@@ -2101,7 +2102,7 @@ figcaption {
 
 .architecture-module h3 {
   margin: 14px 0 10px;
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(1.35rem, 2vw, 1.8rem);
   font-weight: 600;
   line-height: 1.15;
@@ -2185,7 +2186,7 @@ figcaption {
   margin-bottom: 6px;
   color: var(--coral);
   content: '01';
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: 0.9rem;
 }
 
@@ -2468,7 +2469,7 @@ figcaption {
 .results-summary caption,
 .results-gating h3 {
   margin: 0 0 20px;
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.5rem;
   font-weight: 650;
   line-height: 1.18;
@@ -2617,7 +2618,7 @@ figcaption {
 
 .results-evidence-heading {
   margin: 0 0 24px;
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.85rem;
   font-weight: 650;
   line-height: 1.15;
@@ -2688,7 +2689,7 @@ figcaption {
 
 .results-case-study h4 {
   margin: 0 0 16px;
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.5rem;
   font-weight: 650;
 }
@@ -2737,7 +2738,7 @@ figcaption {
 }
 
 .resource-row strong {
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.45rem;
 }
 
@@ -3431,3 +3432,54 @@ a.resource-button-github strong { font-weight:600; }
 .citation-copy { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #b8c0ca; border-radius: 6px; background: white; color: #315d82; cursor: pointer; font: inherit; font-size: .75rem; }
 .citation-copy:hover { background: #f1f6fb; }
 .citation-content pre { margin: 0; padding: 20px; background: white; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .72rem; line-height: 1.65; }
+
+/* Tighter System Architecture so the whole map fits on one screen. */
+@media (min-width: 1000px) {
+  .architecture-band { padding: 64px 0; }
+  .architecture-band .section-intro { margin-bottom: 22px; }
+  .architecture-map { padding: 0 32px 24px; }
+  .architecture-context-rail { width: calc(100% + 64px); }
+  .architecture-context-rail article { padding-top: 10px; padding-bottom: 10px; }
+  .architecture-vertical-link { min-height: 40px; }
+  .architecture-gating, .architecture-supervision { padding: 12px 20px 13px; }
+  .architecture-module { padding: 11px 16px 12px; }
+  .architecture-module-head { min-height: 26px; }
+  .architecture-module h3 { margin-bottom: 4px; font-size: 1.12rem; }
+  .architecture-core .architecture-module-head strong { font-size: 1.5rem; }
+  .architecture-band .section-intro > p:last-child { margin-bottom: 0; }
+  .architecture-module p { font-size: 0.84rem; line-height: 1.45; }
+  .architecture-core { padding: 10px; gap: 8px 0; }
+  .architecture-optimizer-modes { margin-top: 10px; padding-top: 10px; }
+
+  /* One row carries the flow: the whole evolution context feeds gating, then supervision; optimization sits below. */
+  .architecture-map { display: grid; grid-template-columns: 262px 120px minmax(0, 1fr) 150px minmax(0, 1fr); grid-template-rows: auto auto auto; align-items: stretch; justify-items: stretch; padding-top: 26px; }
+  .architecture-map > .architecture-context-rail { position: relative; grid-column: 1; grid-row: 1; width: auto; margin: 0; padding: 30px 0 4px; grid-template-columns: 1fr; border: 1.5px solid #c9b79f; border-radius: 12px; background: #fff; }
+  .architecture-map > .architecture-context-rail::before { content: 'Evolution context'; position: absolute; top: 9px; left: 16px; color: #7c4312; font: 700 0.72rem 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif; }
+  .architecture-context-rail article { min-height: 0; padding: 6px 16px; grid-template-columns: 1fr; }
+  .architecture-context-rail article + article { border-left: 0; border-top: 1px solid #efe6da; }
+  .architecture-context-index { display: none; }
+  .architecture-context-copy { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .architecture-context-copy strong { font-size: 1.2rem; white-space: nowrap; }
+  .architecture-context-copy small { font-size: 0.62rem; }
+  .architecture-context-copy small { margin-top: 0; text-align: right; }
+  .architecture-map > .architecture-gating { grid-column: 3; grid-row: 1; width: auto; }
+  .architecture-map > .architecture-supervision { grid-column: 5; grid-row: 1; width: auto; }
+  .architecture-map > [data-flow-link='supervision-optimizer'] { grid-column: 5; grid-row: 2; width: 100%; }
+  .architecture-map > .architecture-core { grid-column: 1 / -1; grid-row: 3; }
+  .architecture-map > [data-flow-link='context-gating'], .architecture-map > [data-flow-link='gating-supervision'] { grid-row: 1; width: 100%; min-height: 0; align-content: center; gap: 4px; }
+  .architecture-map > [data-flow-link='context-gating'] { grid-column: 2; }
+  .architecture-map > [data-flow-link='gating-supervision'] { grid-column: 4; }
+  .architecture-map > [data-flow-link='context-gating']::before, .architecture-map > [data-flow-link='gating-supervision']::before { top: 50%; right: 0; bottom: auto; left: 0; width: auto; height: 1.5px; }
+  .architecture-map > [data-flow-link='context-gating'] > span, .architecture-map > [data-flow-link='gating-supervision'] > span { transform: rotate(-90deg); }
+  .architecture-map > [data-flow-link='context-gating'] small, .architecture-map > [data-flow-link='gating-supervision'] small { max-width: 130px; text-align: center; line-height: 1.3; }
+  .architecture-map > [data-flow-link='context-gating'] .architecture-flow-pulse, .architecture-map > [data-flow-link='gating-supervision'] .architecture-flow-pulse { display: none; }
+
+  /* Keep the map visual: each module shows its symbol and action; the description opens on hover or focus. */
+  .architecture-module { display: flex; flex-direction: column; justify-content: center; }
+  .architecture-module-head strong { font-size: 1.9rem; }
+  .architecture-module h3 { margin-bottom: 0; font-size: 1.22rem; }
+  .architecture-module > p { position: absolute; z-index: 6; top: calc(100% + 6px); right: -1px; left: -1px; margin: 0; padding: 12px 14px; border: 1px solid #d8cec2; border-radius: 10px; background: #fff; box-shadow: 0 10px 26px rgb(44 37 30 / 14%); color: #3d4650; font-size: 0.86rem; line-height: 1.5; opacity: 0; visibility: hidden; transition: opacity 0.18s ease; pointer-events: none; }
+  .architecture-module:hover > p, .architecture-module:focus-visible > p, .architecture-module:focus-within > p { opacity: 1; visibility: visible; }
+  .architecture-optimizer-modes { margin-top: 10px; padding-top: 10px; }
+  .architecture-map::after { content: 'Hover a module to read what it does.'; grid-column: 1 / -1; grid-row: 4; padding-top: 12px; color: #7b848e; font-size: 0.82rem; text-align: center; }
+}

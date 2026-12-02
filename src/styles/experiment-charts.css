@@ -1,7 +1,7 @@
 .native-chart-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin:24px 0; }
 .native-chart { min-width:0; border:1px solid #dce3eb; border-radius:12px; background:#fff; overflow:hidden; display:flex; flex-direction:column; }
 .native-chart-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 12px; padding:22px 22px 12px; }
-.native-chart-heading h4 { margin:0; font:600 1.15rem/1.35 'Source Serif 4 Variable',Georgia,serif; }
+.native-chart-heading h4 { margin:0; font:600 1.15rem/1.35 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif; }
 .native-chart-heading > span { color:#708091; font-size:.7rem; }
 .native-legend { display:flex; flex-wrap:wrap; gap:4px 16px; min-height:44px; align-content:start; padding:0 22px 10px; }
 .native-legend button { display:flex; align-items:center; gap:7px; border:0; background:none; padding:7px 0; font-size:.71rem; font-weight:550; color:#536779; cursor:pointer; }

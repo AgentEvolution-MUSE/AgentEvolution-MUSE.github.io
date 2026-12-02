@@ -8,7 +8,7 @@
 .rq-nav a { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 12px 0 18px; text-decoration: none; }
 .rq-nav-number { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: .75rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
 .rq-nav-number::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--rq-accent); opacity: .65; }
-.rq-nav strong { font: 550 1.3rem/1.3 'Source Serif 4 Variable', Georgia, serif; color: #444e59; transition: color 180ms; }
+.rq-nav strong { font: 550 1.3rem/1.3 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif; color: #444e59; transition: color 180ms; }
 .rq-nav-line { position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: #e4e8ec; }
 .rq-nav-line::after { content: ''; display: block; width: 24px; height: 100%; background: var(--rq-accent); transition: width 220ms ease; }
 .rq-nav a:hover strong, .rq-nav a:focus-visible strong, .rq-nav a[data-active] strong { color: var(--ink); }
@@ -57,7 +57,7 @@
 .rq-case > summary { list-style: none; display: grid; grid-template-columns: 170px minmax(0, 1fr) 25px; gap: 22px; align-items: start; padding: 26px 0; cursor: pointer; }
 .rq-case > summary::-webkit-details-marker { display: none; }
 .rq-case-category { color: #315d82; font-size: .88rem; font-weight: 650; padding-top: 5px; }
-.rq-case > summary strong { display: block; font: 650 1.4rem/1.3 'Source Serif 4 Variable', Georgia, serif; }
+.rq-case > summary strong { display: block; font: 650 1.4rem/1.3 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif; }
 .rq-case > summary small { display: block; font-size: .94rem; color: var(--ink-soft); line-height: 1.65; margin-top: 8px; }
 .rq-expand { font-size: 1.65rem; color: #315d82; line-height: 1; transition: transform 160ms; }
 .rq-case[open] .rq-expand { font-size: 0; }
@@ -110,3 +110,5 @@
 .results-band .rq-details > summary { font-size:.85rem; padding:14px 0; }
 .results-band .rq-details > p { font-size:.84rem; line-height:1.6; }
 @media(max-width:600px) { .results-setup dl { grid-template-columns:1fr; } }
+
+.rq-answer { max-width: 46rem; margin: -4px 0 26px; color: var(--ink); font-family: 'Source Serif 4 Variable', Georgia, serif; font-size: clamp(1.1rem, 1.5vw, 1.32rem); line-height: 1.45; }

@@ -37,6 +37,7 @@ const questions = [
       <header class="rq-header"><p class="rq-label">RQ1</p>
         <h3 id="rq1-title">Does MUSE improve task success and efficiency?</h3>
       </header>
+      <p class="rq-answer">Yes. Success rises from 30.35% to 54.76%, and tasks take 3.75 fewer steps on average.</p>
       <ResultTradeoff />
     </section>
 
@@ -44,6 +45,7 @@ const questions = [
       <header class="rq-header"><p class="rq-label">RQ2</p>
         <h3 id="rq2-title">Does combining symbolic and parametric updates help?</h3>
       </header>
+      <p class="rq-answer">Yes, at 9B. Adding symbolic updates to weight training lifts the peak from 48.21% to 54.76%.</p>
       <JointAdaptationTable />
       <details class="rq-details"><summary>Symbolic components · 9B / 27B</summary>
         <p>Combined symbolic adaptation gains <strong>6.55 pp at 9B</strong> and <strong>10.71 pp at 27B</strong>. At 9B, the peak improvement from toolset refinement is not sustained across rounds (Evo-AUC −2.64).</p>
@@ -55,6 +57,7 @@ const questions = [
       <header class="rq-header"><p class="rq-label">RQ3</p>
         <h3 id="rq3-title">When does supplementary supervision help?</h3>
       </header>
+      <p class="rq-answer">Mostly when oracle tasks are scarce. With 25% of them, synthetic tasks raise the peak for both configurations; with all of them, they help parametric updates and slightly lower joint ones.</p>
       <SupervisionComparison />
       <details class="rq-details"><summary>Task and reward audits</summary>
         <p>Human audit · One complete MUSE run · 40 candidate tasks (39 assessable), 36 admitted tasks, and 31 guided / 31 free executions.</p>
@@ -76,6 +79,7 @@ const questions = [
       <header class="rq-header"><p class="rq-label">RQ4</p>
         <h3 id="rq4-title">How does metacognitive gating affect performance and cost?</h3>
       </header>
+      <p class="rq-answer">It reaches the highest peak with 29.15% fewer rollouts than updating everything, but its final candidate scores lower.</p>
       <div class="native-chart-grid">
         <ExperimentChart chart="rollouts" />
         <ExperimentChart chart="performance" />
@@ -93,6 +97,7 @@ const questions = [
       <header class="rq-header"><p class="rq-label">RQ5</p>
         <h3 id="rq5-title">Does performance improve consistently across evolution rounds?</h3>
       </header>
+      <p class="rq-answer">Not consistently. Gains continue past the first round, but later candidates sometimes give part of them back.</p>
       <EvolutionCurves />
     </section>
 

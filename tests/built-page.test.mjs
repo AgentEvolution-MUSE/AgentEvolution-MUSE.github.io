@@ -152,7 +152,7 @@ test('frames agent evolution as the response to changing deployment conditions',
   assert.match(html, /Open-Ended Deployment/);
   assert.match(html, /Static/);
   assert.match(html, /Post-Deployment Agent/);
-  assert.match(html, /Fail to<br\s*\/?>Adapt/);
+  assert.match(html, /Fail to Adapt/);
   assert.equal((html.match(/data-deployment-signal/g) ?? []).length, 6);
   assert.equal((html.match(/data-agent-layer/g) ?? []).length, 3);
   assert.equal((html.match(/data-agent-symbol/g) ?? []).length, 3);
@@ -167,7 +167,8 @@ test('frames agent evolution as the response to changing deployment conditions',
       'Temperature.svg',
     ],
   );
-  assert.equal((html.match(/\/assets\/images\/figures\/icons\//g) ?? []).length, 6);
+  const whyEvolve = html.split('id="why-evolve"')[1].split('</section>')[0];
+  assert.equal((whyEvolve.match(/\/assets\/images\/figures\/icons\//g) ?? []).length, 6);
   assert.equal((html.match(/data-agent-detail/g) ?? []).length, 6);
   assert.match(html, /accumulated interaction evidence/);
 });

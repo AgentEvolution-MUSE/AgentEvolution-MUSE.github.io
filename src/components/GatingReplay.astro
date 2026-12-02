@@ -1,0 +1,331 @@
+---
+import { gatingComponents, gatingRounds, gatingTotals } from '../data/gating-rounds';
+
+const saved = (((gatingTotals.alwaysOn - gatingTotals.rollouts) / gatingTotals.alwaysOn) * 100).toFixed(2);
+const maxRollouts = Math.max(...gatingRounds.map((round) => round.alwaysOn));
+const totalLine = `Over eight rounds: weights updated ${gatingTotals.counts.weights} times, experiences ${gatingTotals.counts.experience}, tools ${gatingTotals.counts.tool}, principles ${gatingTotals.counts.principle}, with ${saved}% fewer rollouts than updating everything.`;
+---
+
+<section id="rounds" class="section-band rounds-band" aria-labelledby="rounds-title" data-gating-replay>
+  <div class="container section-intro">
+    <h2 id="rounds-title" class="section-heading">How MUSE Decides What to Evolve</h2>
+    <p>
+      Each round, gating reads the agent's recent traces and routes every problem to the one
+      component that can fix it. Recorded from a full run on APPWorld with Qwen3.5-9B.
+    </p>
+  </div>
+
+  <div class="container rounds-body">
+    <div class="rounds-head">
+      <p class="rounds-now" aria-live="polite">Round <b data-round-now>1</b><span> of 8</span></p>
+      <ol class="rounds-steps" aria-label="Rounds">
+        {gatingRounds.map((round) => (
+          <li><button type="button" data-round-select={round.round} aria-pressed={round.round === 1 ? 'true' : 'false'} aria-label={`Round ${round.round}`}>{round.round}</button></li>
+        ))}
+      </ol>
+      <button type="button" class="rounds-play" data-round-play>Play</button>
+    </div>
+
+    <div class="rounds-stage" data-round-stage>
+      <svg class="rounds-wires" data-round-wires aria-hidden="true"></svg>
+
+      <div class="rounds-traces">
+        <h3>Problems seen in recent traces</h3>
+        <ul data-round-traces></ul>
+      </div>
+
+      <div class="rounds-parts">
+        <h3>Component that can fix it</h3>
+        {gatingComponents.map((component) => (
+          <article class="rounds-part" data-round-part={component.id} data-state="wait" style={`--cell:${component.color}`}>
+            <img src={`/assets/images/figures/icons/${component.icon}`} alt="" width="34" height="34" loading="lazy" />
+            <div class="rounds-part-name">
+              <strong>{component.name}</strong>
+              <span>{component.role}</span>
+            </div>
+            <p class="rounds-part-fix" data-round-fix></p>
+            <span class="rounds-pips" aria-hidden="true">
+              {gatingRounds.map((round) => <i data-pip={round.round} data-on={component.id in round.diagnosis || undefined}></i>)}
+            </span>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="rounds-cost" data-round-cost data-wait>
+      <div class="rounds-bars">
+        <p><span>Rollouts used this round</span><i data-bar="muse"></i><b data-num="muse"></b></p>
+        <p><span>If every component were updated</span><i data-bar="all"></i><b data-num="all"></b></p>
+      </div>
+      <p class="rounds-success"><b data-num="success"></b><span>of test tasks solved after this round</span></p>
+    </div>
+
+    <p class="rounds-total">{totalLine} <a href="#rq4">See the gating comparison</a></p>
+  </div>
+
+  <script type="application/json" data-round-data set:html={JSON.stringify({ rounds: gatingRounds, max: maxRollouts, colors: Object.fromEntries(gatingComponents.map((c) => [c.id, c.color])) })} />
+</section>
+
+<style is:global>
+  .rounds-band { --r-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif; padding: 84px 0; background: #fff1df; }
+  .rounds-band .section-intro { margin-bottom: 26px; }
+
+  .rounds-head { display: flex; align-items: center; gap: clamp(14px, 3vw, 36px); margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); }
+  .rounds-now { margin: 0; color: var(--ink); font-family: var(--r-display); font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rounds-now b { color: #c2410c; }
+  .rounds-now span { color: var(--ink-soft); font-weight: 400; }
+  .rounds-steps { display: flex; flex: 1; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .rounds-steps button { width: 34px; height: 34px; border: 1.5px solid rgb(22 26 33 / 30%); border-radius: 50%; background: transparent; color: var(--ink-soft); cursor: pointer; font-family: var(--r-display); font-size: 0.92rem; font-variant-numeric: tabular-nums; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+  .rounds-steps button[data-done] { border-color: var(--ink); color: var(--ink); }
+  .rounds-steps button[aria-pressed='true'] { border-color: #c2410c; background: #c2410c; color: #fff; font-weight: 700; }
+  .rounds-play { min-width: 92px; padding: 9px 18px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff; cursor: pointer; font-family: var(--r-display); font-size: 0.95rem; font-weight: 600; }
+  .rounds-play:hover { border-color: #c2410c; background: #c2410c; }
+
+  .rounds-stage { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) clamp(60px, 11vw, 150px) minmax(0, 1.6fr); }
+  .rounds-stage h3 { margin-bottom: 12px; color: var(--ink-soft); font-size: 0.95rem; font-weight: 500; letter-spacing: 0; }
+  .rounds-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .rounds-wires path { fill: none; stroke-width: 2.5; stroke-linecap: round; transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+  .rounds-wires circle { transition: opacity 0.3s ease 0.6s; }
+
+  .rounds-traces { grid-column: 1; }
+  .rounds-traces ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .rounds-traces li { position: relative; padding: 13px 14px 13px 16px; border-radius: 10px; background: #fff; box-shadow: inset 4px 0 0 var(--cell, #9aa3ad); color: var(--ink); font-size: 1rem; line-height: 1.35; opacity: 0; transform: translateY(8px); transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease; }
+  .rounds-traces li[data-in] { opacity: 1; transform: none; }
+  .rounds-traces li small { display: block; margin-bottom: 2px; color: var(--ink-soft); font-family: var(--r-display); font-size: 0.74rem; }
+
+  .rounds-parts { display: grid; grid-column: 3; gap: 10px; align-content: start; }
+  .rounds-parts h3 { margin-bottom: 2px; }
+  .rounds-part { display: grid; grid-template-columns: 34px minmax(0, 0.9fr) minmax(0, 1.2fr) auto; gap: 12px; align-items: center; min-height: 64px; padding: 10px 14px; border: 1.5px solid transparent; border-radius: 10px; background: rgb(255 255 255 / 55%); transition: background-color 0.4s ease, border-color 0.4s ease, opacity 0.4s ease, box-shadow 0.4s ease; }
+  .rounds-part img { width: 34px; height: 34px; object-fit: contain; }
+  .rounds-part-name strong { display: block; color: var(--ink); font-family: var(--r-display); font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
+  .rounds-part-name span { color: var(--ink-soft); font-size: 0.78rem; line-height: 1.3; }
+  .rounds-part-fix { margin: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.3; }
+  .rounds-part-fix b { display: block; margin-bottom: 2px; color: var(--cell); font-family: var(--r-display); font-size: 0.74rem; font-weight: 700; }
+  .rounds-part[data-state='on'] { border-color: var(--cell); background: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--cell) 20%, transparent); }
+  .rounds-part[data-state='on'] .rounds-part-fix { color: var(--ink); font-weight: 600; }
+  .rounds-part[data-state='off'] { opacity: 0.5; }
+  .rounds-part[data-state='wait'] .rounds-part-fix { opacity: 0; }
+  .rounds-pips { display: grid; grid-template-columns: repeat(8, 9px); gap: 3px; }
+  .rounds-pips i { width: 9px; height: 9px; border: 1.5px solid rgb(22 26 33 / 22%); border-radius: 50%; transition: background-color 0.3s, border-color 0.3s, transform 0.3s; }
+  .rounds-pips i[data-shown][data-on] { border-color: var(--cell); background: var(--cell); }
+  .rounds-pips i[data-now] { transform: scale(1.35); }
+
+  .rounds-cost { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgb(22 26 33 / 16%); transition: opacity 0.4s ease; }
+  .rounds-cost[data-wait] { opacity: 0.25; }
+  .rounds-bars p { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr) 4.2rem; gap: 12px; align-items: center; margin: 0 0 6px; color: var(--ink-soft); font-size: 0.88rem; }
+  .rounds-bars i { display: block; width: var(--w, 0%); height: 12px; border-radius: 6px; background: #c2410c; transition: width 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .rounds-bars i[data-bar='all'] { background: rgb(22 26 33 / 28%); }
+  .rounds-bars b { color: var(--ink); font-family: var(--r-display); font-variant-numeric: tabular-nums; text-align: right; }
+  .rounds-bars p > span::after { content: ''; }
+  .rounds-success { display: flex; align-items: baseline; gap: 12px; margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+  .rounds-success b { color: var(--ink); font-family: var(--r-display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-variant-numeric: tabular-nums; font-weight: 700; line-height: 1; }
+
+  .rounds-total { margin: 20px 0 0; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.6; }
+  .rounds-total a { color: #9a3412; text-underline-offset: 4px; white-space: nowrap; }
+
+  @media (max-width: 900px) {
+    .rounds-head { flex-wrap: wrap; }
+    .rounds-steps { order: 3; flex-basis: 100%; }
+    .rounds-stage { grid-template-columns: 1fr; gap: 18px; }
+    .rounds-traces, .rounds-parts { grid-column: 1; }
+    .rounds-wires { display: none; }
+    .rounds-part { grid-template-columns: 34px minmax(0, 1fr); }
+    .rounds-part-fix, .rounds-pips { grid-column: 2; }
+    .rounds-cost { grid-template-columns: 1fr; }
+    .rounds-bars p { grid-template-columns: 1fr 4.2rem; }
+    .rounds-bars p > span { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rounds-traces li, .rounds-part, .rounds-wires path, .rounds-bars i, .rounds-cost, .rounds-pips i { transition: none; }
+  }
+</style>
+
+<script>
+  type Route = { trace: string; to: string; fix: string };
+  type Round = { round: number; routes: Route[]; rollouts: number; alwaysOn: number; success: number };
+
+  const replay = document.querySelector<HTMLElement>('[data-gating-replay]');
+  if (replay) {
+    const data: { rounds: Round[]; max: number; colors: Record<string, string> } = JSON.parse(
+      replay.querySelector('[data-round-data]')!.textContent!,
+    );
+    const { rounds, colors } = data;
+    const q = <T extends Element>(selector: string) => replay.querySelector<T>(selector)!;
+    const stage = q<HTMLElement>('[data-round-stage]');
+    const wires = q<SVGSVGElement>('[data-round-wires]');
+    const traces = q<HTMLUListElement>('[data-round-traces]');
+    const parts = [...replay.querySelectorAll<HTMLElement>('[data-round-part]')];
+    const steps = [...replay.querySelectorAll<HTMLButtonElement>('[data-round-select]')];
+    const cost = q<HTMLElement>('[data-round-cost]');
+    const play = q<HTMLButtonElement>('[data-round-play]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const format = (value: number) => value.toLocaleString('en-US');
+    const SVG = 'http://www.w3.org/2000/svg';
+
+    let current = 1;
+    let revealed = 0;
+    let playing = false;
+    let timers: number[] = [];
+    const later = (fn: () => void, ms: number) => { timers.push(window.setTimeout(fn, ms)); };
+    const clearTimers = () => { timers.forEach(window.clearTimeout); timers = []; };
+    const part = (id: string) => parts.find((item) => item.dataset.roundPart === id)!;
+
+    const mark = (n: number) => {
+      current = n;
+      q('[data-round-now]').textContent = String(n);
+      steps.forEach((step, index) => {
+        step.setAttribute('aria-pressed', String(index + 1 === n));
+        step.toggleAttribute('data-done', index + 1 <= revealed && index + 1 !== n);
+      });
+      replay.querySelectorAll<HTMLElement>('[data-pip]').forEach((pip) => {
+        const round = Number(pip.dataset.pip);
+        pip.toggleAttribute('data-shown', round <= revealed);
+        pip.toggleAttribute('data-now', round === n);
+      });
+    };
+
+    const addTrace = (route: Route, index: number) => {
+      const li = document.createElement('li');
+      const label = document.createElement('small');
+      label.textContent = `Problem ${index + 1}`;
+      li.append(label, route.trace);
+      traces.append(li);
+      return li;
+    };
+
+    // Draw a wire from a trace card to the component it was routed to.
+    const addWire = (from: HTMLElement, route: Route, animate: boolean) => {
+      const box = stage.getBoundingClientRect();
+      const a = from.getBoundingClientRect();
+      const b = part(route.to).getBoundingClientRect();
+      if (b.left - a.right < 20) return; // stacked layout: no room for wires
+      const x1 = a.right - box.left, y1 = a.top + a.height / 2 - box.top;
+      const x2 = b.left - box.left, y2 = b.top + b.height / 2 - box.top;
+      const mid = (x1 + x2) / 2;
+      const path = document.createElementNS(SVG, 'path');
+      path.setAttribute('d', `M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2 - 6},${y2}`);
+      path.setAttribute('stroke', colors[route.to]);
+      const dot = document.createElementNS(SVG, 'circle');
+      dot.setAttribute('cx', String(x2 - 6)); dot.setAttribute('cy', String(y2)); dot.setAttribute('r', '5');
+      dot.setAttribute('fill', colors[route.to]);
+      wires.append(path, dot);
+      if (animate) {
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = String(length);
+        path.style.strokeDashoffset = String(length);
+        dot.style.opacity = '0';
+        requestAnimationFrame(() => requestAnimationFrame(() => { path.style.strokeDashoffset = '0'; dot.style.opacity = '1'; }));
+      }
+    };
+
+    const resolve = (route: Route, card: HTMLElement) => {
+      const target = part(route.to);
+      target.dataset.state = 'on';
+      card.style.setProperty('--cell', colors[route.to]);
+      const fix = target.querySelector<HTMLElement>('[data-round-fix]')!;
+      const badge = document.createElement('b');
+      badge.textContent = 'Update';
+      fix.replaceChildren(badge, route.fix);
+    };
+
+    const settle = (round: Round) => {
+      parts.forEach((item) => {
+        if (item.dataset.state !== 'on') {
+          item.dataset.state = 'off';
+          item.querySelector<HTMLElement>('[data-round-fix]')!.textContent = 'Not needed this round';
+        }
+      });
+      revealed = Math.max(revealed, round.round);
+      mark(round.round);
+      q<HTMLElement>('[data-bar="muse"]').style.setProperty('--w', `${(round.rollouts / data.max) * 100}%`);
+      q<HTMLElement>('[data-bar="all"]').style.setProperty('--w', `${(round.alwaysOn / data.max) * 100}%`);
+      q('[data-num="muse"]').textContent = format(round.rollouts);
+      q('[data-num="all"]').textContent = format(round.alwaysOn);
+      q('[data-num="success"]').textContent = `${round.success.toFixed(2)}%`;
+      cost.removeAttribute('data-wait');
+    };
+
+    const reset = () => {
+      traces.replaceChildren();
+      wires.replaceChildren();
+      parts.forEach((item) => {
+        item.dataset.state = 'wait';
+        item.querySelector<HTMLElement>('[data-round-fix]')!.textContent = '';
+      });
+    };
+
+    // Show a finished round at once (clicks, reduced motion, resize).
+    const show = (n: number) => {
+      const round = rounds[n - 1];
+      revealed = Math.max(revealed, n);
+      mark(n);
+      reset();
+      const cards = round.routes.map((route, index) => {
+        const card = addTrace(route, index);
+        card.setAttribute('data-in', '');
+        card.style.transition = 'none';
+        resolve(route, card);
+        return card;
+      });
+      round.routes.forEach((route, index) => addWire(cards[index], route, false));
+      settle(round);
+    };
+
+    // Play a round: each problem appears, travels along its wire, and lights up its component.
+    const animate = (n: number) => {
+      const round = rounds[n - 1];
+      mark(n);
+      reset();
+      cost.setAttribute('data-wait', '');
+      let at = 300;
+      round.routes.forEach((route, index) => {
+        let card: HTMLElement;
+        later(() => {
+          card = addTrace(route, index);
+          requestAnimationFrame(() => requestAnimationFrame(() => card.setAttribute('data-in', '')));
+        }, at);
+        later(() => addWire(card, route, true), at + 550);
+        later(() => resolve(route, card), at + 1200);
+        at += 1700;
+      });
+      later(() => settle(round), at + 200);
+      later(() => {
+        if (n < rounds.length) animate(n + 1);
+        else stop('Replay');
+      }, at + 3000);
+    };
+
+    const stop = (label = 'Play') => { playing = false; clearTimers(); play.textContent = label; };
+    const start = (from: number) => {
+      playing = true;
+      play.textContent = 'Pause';
+      clearTimers();
+      if (from === 1) revealed = 0;
+      animate(from);
+    };
+
+    play.addEventListener('click', () => {
+      if (playing) { stop(); show(current); }
+      else start(play.textContent === 'Replay' || current === rounds.length ? 1 : Math.min(rounds.length, current + (revealed >= current ? 1 : 0)));
+    });
+    steps.forEach((step, index) => step.addEventListener('click', () => { stop(); show(index + 1); }));
+    window.addEventListener('resize', () => { if (!playing) show(current); });
+
+    // ?round=5 pins a round (for previews); otherwise play once when the section scrolls into view.
+    const want = Number(new URLSearchParams(window.location.search).get('round'));
+    if (want >= 1 && want <= rounds.length) {
+      revealed = want;
+      show(want);
+    } else if (!reduceMotion && 'IntersectionObserver' in window) {
+      show(1);
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        start(1);
+      }, { threshold: 0.4 });
+      observer.observe(stage);
+    } else {
+      show(1);
+    }
+  }
+</script>
