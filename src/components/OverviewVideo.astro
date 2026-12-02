@@ -3,7 +3,7 @@ import { Play } from '@lucide/astro';
 ---
 
 <section id="overview-video" class="overview-video" aria-label="MUSE video overview">
-  <div class="overview-video-player" data-overview-player>
+  <div class="container overview-video-player" data-overview-player>
     <video
       controls
       playsinline
@@ -24,8 +24,8 @@ import { Play } from '@lucide/astro';
 </section>
 
 <style>
-  .overview-video { padding: 8px 24px 64px; background: #fbfcfd; scroll-margin-top: 100px; }
-  .overview-video-player { position: relative; width: min(100%, 960px); margin-inline: auto; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #fffaf0; box-shadow: 0 4px 24px rgb(31 46 54 / 6%); }
+  .overview-video { padding: 8px 0 64px; background: #fbfcfd; scroll-margin-top: 100px; }
+  .overview-video-player { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #fffaf0; box-shadow: 0 4px 24px rgb(31 46 54 / 6%); }
   video { display: block; width: 100%; height: 100%; object-fit: contain; }
   .overview-video-play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; color: white; }
   .overview-video-play[hidden] { display: none; }
@@ -34,7 +34,7 @@ import { Play } from '@lucide/astro';
   .overview-video-play:focus-visible { outline: 3px solid #315d82; outline-offset: -4px; }
   .overview-video-duration { position: absolute; right: 16px; bottom: 14px; border-radius: 5px; padding: 3px 8px; background: #24292f; font-size: 13px; font-weight: 600; }
   @media (max-width: 640px) {
-    .overview-video { padding: 4px 16px 36px; }
+    .overview-video { padding: 4px 0 36px; }
     .overview-video-player { border-radius: 8px; }
     .overview-video-play-icon { width: 52px; height: 52px; }
     .overview-video-duration { right: 10px; bottom: 10px; font-size: 12px; }
