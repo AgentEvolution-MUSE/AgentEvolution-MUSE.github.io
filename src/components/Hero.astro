@@ -62,13 +62,16 @@ import { affiliations, authors, resources, site } from '../data/site';
   .hero.hero-paper .hero-paper-copy { width: auto; padding: 0; }
   .hero-paper-video { margin: 0; }
   .hero.hero-paper h1 small { font-size: clamp(1.2rem, 1.85vw, 1.55rem); }
-  .hero-paper .hero-actions { flex-wrap: wrap; }
-  .hero-paper .resource-button { padding-inline: 14px; }
+  /* The four resource links always share one row: they scale with the column instead of wrapping. */
+  .hero-paper .hero-actions { display: flex; flex-wrap: nowrap; gap: clamp(5px, 1.6cqi, 10px); container-type: inline-size; }
+  .hero-paper .resource-button { flex: 1 1 auto; min-width: 0; min-height: clamp(36px, 10cqi, 46px); padding: 6px clamp(5px, 2cqi, 14px); gap: clamp(4px, 1.4cqi, 9px); white-space: nowrap; }
+  .hero-paper .resource-button strong { font-size: clamp(0.66rem, 3.1cqi, 0.84rem); }
+  .hero-paper .resource-button svg, .hero-paper .resource-button img { width: clamp(14px, 4.4cqi, 22px); height: clamp(14px, 4.4cqi, 22px); }
   .hero-paper .hero-deck { font-size: clamp(0.95rem, 1.22vw, 1.06rem); }
-  @media (min-width: 961px) {
+  @media (min-width: 1180px) {
     .hero.hero-paper h1 small, .hero-paper .hero-deck { max-width: none; white-space: nowrap; }
   }
   @media (max-width: 960px) {
-    .hero-paper-grid { grid-template-columns: 1fr; }
+    .hero-paper-grid { grid-template-columns: 1fr; padding: 28px 0 40px; }
   }
 </style>

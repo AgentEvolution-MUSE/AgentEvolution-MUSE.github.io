@@ -167,10 +167,12 @@ const stages = spectrumStages.map((stage, i) => ({ ...stage, ...telling[i], bg: 
     .sx-stage { position: static; opacity: 1; visibility: visible; padding: 28px 0; }
     .sx-stage + .sx-stage { border-top: 1px solid rgb(22 26 33 / 12%); }
     .sx-stage-grid { grid-template-columns: 1fr; height: auto; }
-    .sx-works-list { overflow: visible; }
+    /* Long lists start folded to about four works; "See all" opens them in place. */
+    .sx-works-list { max-height: 344px; }
+    .sx-works[data-expanded] .sx-works-list { max-height: none; overflow: visible; padding-right: 0; }
     .sx-works .spectrum-work-grid { grid-template-columns: 1fr; }
     .js .sx-stage .spectrum-work-item { opacity: 1; transform: none; }
-    .sx-more { display: none; }
+    .sx-more { align-self: stretch; }
   }
   @media (prefers-reduced-motion: reduce) {
     .sx-scene, .sx-fig img, .sx-tick::after, .sx-stage, .js .sx-stage[data-active] .spectrum-work-item { transition: none; }
@@ -194,7 +196,7 @@ const stages = spectrumStages.map((stage, i) => ({ ...stage, ...telling[i], bg: 
       const list = panel.querySelector<HTMLElement>('[data-sx-list]');
       const more = panel.querySelector<HTMLButtonElement>('[data-sx-more]');
       if (!works || !list || !more) return;
-      const clipped = !stacked.matches && list.scrollHeight > list.clientHeight + 4;
+      const clipped = list.scrollHeight > list.clientHeight + 4;
       works.toggleAttribute('data-clipped', clipped || works.hasAttribute('data-expanded'));
       more.hidden = !works.hasAttribute('data-clipped');
     });
@@ -202,7 +204,10 @@ const stages = spectrumStages.map((stage, i) => ({ ...stage, ...telling[i], bg: 
       const works = more.closest<HTMLElement>('[data-sx-works]')!;
       const open = works.toggleAttribute('data-expanded');
       more.textContent = open ? 'Show fewer' : `See all ${more.dataset.count} works`;
-      if (!open) works.querySelector<HTMLElement>('[data-sx-list]')!.scrollTop = 0;
+      if (open) return;
+      works.querySelector<HTMLElement>('[data-sx-list]')!.scrollTop = 0;
+      // On phones the folded list is far shorter, so bring its heading back into view.
+      if (stacked.matches) window.scrollTo({ top: window.scrollY + works.getBoundingClientRect().top - 170 });
     }));
 
     const select = (index: number) => {
